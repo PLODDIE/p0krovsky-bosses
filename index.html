@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>p0krovsky — ЧАТ-БОССЫ | Бей босса в прямом эфире</title>
+<meta name="description" content="Чат-боссы на стриме p0krovsky — бей боссов командой !удар, качай ранг, выигрывай скины. CS2 стримы каждый вечер.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d12;--card:#17171f;--line:#ffffff1c;--txt:#fff;--sub:#ffffffa6;--acc:#ffb300;--acc2:#ff6a00;--grn:#30d158}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Arial,sans-serif;line-height:1.55}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:radial-gradient(800px 400px at 50% -50px,#ff6a0038,transparent),linear-gradient(180deg,#1a1206,#0d0d12);border-bottom:1px solid var(--line);padding:56px 0 36px;text-align:center}
+.badge{display:inline-block;background:#ffffff14;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:1px;color:var(--sub)}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:950;letter-spacing:-1px;margin:16px 0 8px}
+.hero h1 span{color:var(--acc)}
+.hero p{color:var(--sub);font-size:18px;max-width:680px;margin:0 auto}
+.btns{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--acc);color:#000;font-weight:900;padding:14px 26px;border-radius:14px;font-size:17px}
+.btn.ghost{background:#ffffff12;color:#fff;border:1px solid var(--line)}
+.stats{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.stat{background:#00000055;border:1px solid var(--line);border-radius:14px;padding:10px 18px;font-size:14px}.stat b{font-size:20px;display:block}
+section{padding:36px 0}
+h2{font-size:28px;margin-bottom:12px}h2 span{color:var(--acc)}
+.lead{color:var(--sub);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-size:18px;margin:8px 0 4px}
+.tag{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.8px}
+.hp{font-size:13px;color:var(--sub)}.hp b{color:#fff}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.step{background:linear-gradient(180deg,#1e1e28,#15151d);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step .n{font-size:32px}.step code{background:var(--acc);color:#000;font-weight:900;padding:3px 10px;border-radius:8px}
+.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-top:16px}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}.cmd code{background:#ffffff18;border:1px solid var(--line);padding:2px 8px;border-radius:8px;color:var(--acc);font-weight:800}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.prize{background:linear-gradient(135deg,#ffb300,#ff6a00);color:#000;border-radius:18px;padding:20px;font-weight:800}
+.prize small{font-weight:600}
+.cta{background:linear-gradient(135deg,#ffb300,#ff6a00);border-radius:22px;padding:30px;text-align:center;color:#000;margin:20px 0}
+.cta h2{color:#000}.cta p{opacity:.8}.cta a{display:inline-block;background:#000;color:#ffb300;font-weight:900;padding:14px 28px;border-radius:14px;margin-top:14px}
+footer{padding:24px 0 40px;color:#ffffff66;font-size:13px;text-align:center}
+@media(max-width:600px){.hero{padding:36px 0 24px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<div class="badge">🔴 TWITCH.TV/P0KROVSKY • CS2 • КАЖДЫЙ ВЕЧЕР 19:00-23:00 МСК</div>
+<h1>ЧАТ-<span>БОССЫ</span></h1>
+<p>Ты не просто смотришь стрим — ты рейд. Весь чат бьёт одного босса командой <b style="color:#fff">!удар</b>. 10 боссов от Тихого Джо до Последнего Аргумента. Качай уровень, фарми Ихор 🩸, забирай скины.</p>
+<div class="btns">
+<a class="btn" href="https://twitch.tv/p0krovsky" target="_blank">Смотреть и бить 🔥</a>
+<a class="btn ghost" href="#how">Как играть?</a>
+</div>
+<div class="stats">
+<div class="stat"><b>10</b>боссов</div>
+<div class="stat"><b>90 000</b>HP финал</div>
+<div class="stat"><b>!удар</b>в чат</div>
+<div class="stat"><b>300₽</b>скины топам</div>
+</div>
+</div></div>
+
+<div class="wrap">
+<section>
+<h2>👹 Все <span>10 боссов</span></h2>
+<p class="lead">Добил одного — сразу приходит следующий, сильнее. Внизу HP — это подсказка, сколько вас должно быть в чате.</p>
+<div class="grid">
+<div class="card"><div class="tag">1 • OVERPASS • ЛЕГКИЙ</div><h3>🎯 Тихий Джо</h3><div class="hp"><b>15 000</b> HP • разогрев</div></div>
+<div class="card"><div class="tag">2 • WINTER</div><h3>🕷️ Ледяная Вдова</h3><div class="hp"><b>18 000</b> HP • холод</div></div>
+<div class="card"><div class="tag">3 • OFFICE</div><h3>👻 Призрак</h3><div class="hp"><b>22 000</b> HP • невидимка</div></div>
+<div class="card"><div class="tag">4 • MIRAGE</div><h3>🪖 Полковник</h3><div class="hp"><b>26 000</b> HP • дисциплина</div></div>
+<div class="card"><div class="tag">5 • INFERNO</div><h3>🐀 Крысиный Король</h3><div class="hp"><b>33 000</b> HP • орда</div></div>
+<div class="card"><div class="tag">6 • VERTIGO</div><h3>🛠️ Инженер</h3><div class="hp"><b>40 000</b> HP • броня</div></div>
+<div class="card"><div class="tag">7 • TUSCAN</div><h3>💼 Чёрный Рынок</h3><div class="hp"><b>45 000</b> HP • золото</div></div>
+<div class="card"><div class="tag">8 • NUKE</div><h3>🛡️ Хранитель Бункера</h3><div class="hp"><b>60 000</b> HP • танк</div></div>
+<div class="card" style="border-color:#ff453a"><div class="tag" style="color:#ff453a">9 • DUST II • RAGE</div><h3>🔪 Мясник</h3><div class="hp"><b>75 000</b> HP • бешеный</div></div>
+<div class="card" style="border-color:#ffb300"><div class="tag">10 • NUKE FINAL • ФИНАЛ</div><h3>☢️ Последний Аргумент</h3><div class="hp"><b>90 000</b> HP • всех победишь — легенда</div></div>
+</div>
+</section>
+
+<section id="how">
+<h2>⚔️ Как играть <span>за 20 секунд</span></h2>
+<div class="how">
+<div class="step"><div class="n">1️⃣</div><b>Зайди на стрим</b><br><span style="color:var(--sub)">twitch.tv/p0krovsky, вечерний эфир</span></div>
+<div class="step"><div class="n">2️⃣</div><b>Напиши <code>!удар</code></b><br><span style="color:var(--sub)">Урон 60-120, 5% крит x3. Кд 90 сек.</span></div>
+<div class="step"><div class="n">3️⃣</div><b>Фарми и побеждай</b><br><span style="color:var(--sub)">+25 XP +5 🩸 за удар. Добил — +200 XP.</span></div>
+</div>
+<div class="cmds">
+<div class="cmd"><code>!удар</code> — ударить босса</div>
+<div class="cmd"><code>!ранг</code> — твой уровень и титул</div>
+<div class="cmd"><code>!топ</code> — топ-5 чата</div>
+<div class="cmd"><code>!урон</code> — твой урон и место</div>
+<div class="cmd"><code>!баланс</code> — твой Ихор 🩸 и XP</div>
+<div class="cmd"><code>!магазин</code> — магазин в чате</div>
+<div class="cmd"><code>!дуэль</code> — вызов 1х1, победитель +300 XP</div>
+<div class="cmd"><code>!хил</code> — хил босса 3% (троллинг, кд 3 мин)</div>
+<div class="cmd"><code>!шулер</code> — казино 200XP+20🩸, шанс x3</div>
+<div class="cmd"><code>!награда</code> — призы сезона</div>
+</div>
+</section>
+
+<section>
+<h2>🛒 Магазин <span>за Ихор 🩸</span></h2>
+<div class="shop">
+<div class="card"><h3>⚡ Баф — 100 🩸</h3>+20% урон, -20% кд, +20% награды на 7 мин. Команда <b>!баф</b></div>
+<div class="card"><h3>🏺 Артефакт — 200 🩸</h3>Мгновенно снести 5% HP босса. Команда <b>!артефакт</b></div>
+<div class="card"><h3>🌟 Ульта — 500 🩸</h3>x2 урон и x2 награды на 7 мин. Команда <b>!ульта</b></div>
+</div>
+</section>
+
+<section>
+<h2>🏆 Награды <span>сезона</span></h2>
+<p class="lead">ТОП-3 убийц попадают на виджет на ВЕСЬ следующий сезон. Все видят твой ник!</p>
+<div class="shop">
+<div class="prize">🥇 1 место<br>скин 300₽ или модерка 3 недели<br><small>Нужно бить и добивать</small></div>
+<div class="prize">🥈 2 место<br>скин 200₽ или модерка 2 недели<br><small>Стабильный урон решает</small></div>
+<div class="prize">🥉 3 место<br>скин 100₽ или модерка 1 неделя<br><small>Даже новичок может</small></div>
+</div>
+<p class="lead" style="margin-top:12px">Ранги: 👶 Новичок → 🥉 Боец → 🥈 Сильвер → 🥇 Голд → ⭐ Лем → 🌍 Глобал → 👑 Легенда. Пиши <b>!топ</b> в чате чтобы узнать лидеров.</p>
+</section>
+
+<div class="cta">
+<h2>Готов валить боссов?</h2>
+<p>Стример: Иван Покровский • CS2 • почти каждый вечер</p>
+<a href="https://twitch.tv/p0krovsky" target="_blank">TWITCH.TV/P0KROVSKY 🔥</a>
+</div>
+
+<footer>Сделано для комьюнити p0krovsky • Чат-боссы v22 • Пиши !удар в чате 💥</footer>
+</div>
+<script>window.__CF$cv$params={r:'a61857006aaaf115',t:'MTc5NTg1ODA3OA==',u:'01a2217b9ded7739b9570587c5c768e9',ut:'X3.amOFD8BfqldGO.liEC8AywOJOUFg4qUOg3RiXrqY-1795858079-1.2.1.1-PJFTu8PI3q46Glo1iMmDG7LpkEjOQNvEAEZNi58MtH8zEC8wxSJhIgrMFfa5IV1quaMGurqTcbp.B4DsQtEQAYh.w4IJm..ZPHZARRAS9Xk',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a61857006aaaf115',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
