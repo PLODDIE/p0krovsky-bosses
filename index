@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>p0krovsky — ЧАТ-БОССЫ | Гайд по боссам и командам</title>
+<meta name="description" content="Гайд по чат-боссам стрима p0krovsky: 10 боссов, все команды, магазин за Ихор, дуэли и ранги. Бей босса командой !удар.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0b0b10;--card:#15151d;--card2:#1b1b25;--line:#ffffff1a;
+  --txt:#fff;--sub:#ffffffa6;--sub2:#ffffff66;
+  --acc:#ffb300;--acc2:#ff6a00;--grn:#30d158;--red:#ff453a;--blue:#78dcff;--purple:#c86bff;
+}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
+h2 span{color:var(--acc)}
+.lead{color:var(--sub);max-width:760px;font-size:15px}
+.muted{color:var(--sub2);font-size:13px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:48px 0 32px;text-align:center;
+  background:radial-gradient(700px 340px at 50% -60px,#ff6a0030,transparent),linear-gradient(180deg,#191207,#0b0b10)}
+.hero::after{content:'';position:absolute;inset:auto -10% -60% -10%;height:220px;background:radial-gradient(circle,#ffb30025,transparent 70%);pointer-events:none}
+.badge{display:inline-block;background:#ffffff10;border:1px solid var(--line);padding:6px 14px;border-radius:999px;
+  font-size:12px;font-weight:800;letter-spacing:1px;color:var(--sub)}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:950;letter-spacing:-1.5px;margin:14px 0 8px;line-height:1.05}
+.hero h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sub);font-size:16px;max-width:640px;margin:0 auto}
+.btns{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;font-weight:900;padding:13px 24px;border-radius:14px;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:#ffffff10;color:#fff;border:1px solid var(--line)}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.stat{background:#00000055;border:1px solid var(--line);border-radius:12px;padding:8px 16px;font-size:12px;color:var(--sub)}
+.stat b{font-size:19px;display:block;color:#fff}
+
+section{padding:32px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+
+/* BOSSES */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.boss{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;
+  padding:14px;display:flex;gap:12px;align-items:center;transition:border-color .2s,transform .15s;overflow:hidden}
+.boss:hover{transform:translateY(-2px);border-color:#ffffff40}
+.boss .art{width:64px;height:64px;flex-shrink:0;border-radius:14px;background:#00000060;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.boss .art img{width:100%;height:100%;object-fit:cover}
+.boss .art .emoji{font-size:30px}
+.boss .meta{min-width:0}
+.boss .num{font-size:11px;font-weight:900;letter-spacing:1px;color:var(--acc)}
+.boss .nm{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boss .map{font-size:11px;color:var(--sub2);letter-spacing:.6px;text-transform:uppercase}
+.boss .hpbar{margin-top:6px;height:5px;border-radius:99px;background:#00000080;overflow:hidden}
+.boss .hpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--grn),#a6ff00)}
+.boss .hpnum{font-size:11px;color:var(--sub);margin-top:3px;font-variant-numeric:tabular-nums}
+.boss.easy .hpbar i{background:linear-gradient(90deg,#30d158,#a6ff00)}
+.boss.mid .hpbar i{background:linear-gradient(90deg,#ffb300,#ffe600)}
+.boss.hard .hpbar i{background:linear-gradient(90deg,#ff453a,#ff7a00)}
+.boss.final{border-color:var(--acc);box-shadow:0 0 24px #ffb30025}
+.boss.final .num{color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:1px 8px;border-radius:99px;display:inline-block}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px}
+.step .n{font-size:26px;line-height:1}
+.step b{display:block;margin:6px 0 2px;font-size:15px}
+.step p{color:var(--sub);font-size:13px}
+.step code{background:var(--acc);color:#000;font-weight:900;padding:2px 8px;border-radius:7px;font-size:13px}
+
+/* COMMANDS */
+.cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;display:flex;gap:8px;align-items:baseline}
+.cmd code{background:#ffffff14;border:1px solid var(--line);padding:1px 8px;border-radius:7px;color:var(--acc);font-weight:800;font-size:12.5px;white-space:nowrap}
+.cmd span{color:var(--sub)}
+.cmd.mods{border-color:#ff453a55}
+.cmd.mods code{color:var(--red);border-color:#ff453a55}
+.cmd.casino code{color:var(--purple);border-color:#c86bff55}
+.cmd.shopc code{color:var(--blue);border-color:#78dcff55}
+
+/* SHOP */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.item .ic{font-size:24px}
+.item h3{font-size:15px;font-weight:900}
+.item .price{font-size:12px;font-weight:800;color:var(--acc)}
+.item p{font-size:12.5px;color:var(--sub)}
+.item .cd{font-size:11px;color:var(--sub2)}
+
+/* RANKS */
+.ranks{display:flex;flex-wrap:wrap;gap:8px}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
+.rank b{font-size:12px;color:var(--acc)}
+
+/* PRIZES */
+.prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.prize{background:linear-gradient(135deg,#ffb300,#ff6a00);color:#000;border-radius:16px;padding:16px;font-weight:800;font-size:14px}
+.prize small{font-weight:600;opacity:.8;font-size:12px}
+
+/* FAQ */
+.faq{display:grid;gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+details summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:'＋ ';color:var(--acc)}
+details[open] summary::before{content:'− '}
+details p{margin-top:8px;color:var(--sub);font-size:13.5px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:20px;padding:26px;text-align:center;color:#000;margin:8px 0 20px}
+.cta h2{color:#000;margin-bottom:4px}
+.cta p{opacity:.85;font-size:14px}
+.cta a{display:inline-block;background:#000;color:var(--acc);font-weight:900;padding:13px 26px;border-radius:13px;margin-top:14px}
+
+footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;border-top:1px solid var(--line);margin-top:10px}
+
+@media(max-width:600px){
+  .hero{padding:32px 0 24px}
+  .grid{grid-template-columns:1fr 1fr}
+  .boss{flex-direction:column;text-align:center;padding:12px 8px}
+  .boss .art{width:56px;height:56px}
+  .boss .nm{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero"><div class="wrap">
+  <div class="badge">🔴 TWITCH.TV/P0KROVSKY • CS2 • ВЕЧЕРАМИ</div>
+  <h1>ЧАТ-<span>БОССЫ</span></h1>
+  <p>Ты не просто смотришь стрим — ты рейд. Весь чат бьёт одного босса командой <b style="color:#fff">!удар</b>. 10 боссов, ранги, Ихор 🩸 и скины для ТОП-3.</p>
+  <div class="btns">
+    <a class="btn" href="https://twitch.tv/p0krovsky" target="_blank">Смотреть и бить 🔥</a>
+    <a class="btn ghost" href="#bosses">Гайд по боссам</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>10</b>боссов</div>
+    <div class="stat"><b>~114K</b>HP у финала</div>
+    <div class="stat"><b>90 сек</b>кулдаун удара</div>
+    <div class="stat"><b>300₽</b>скин за 1 место</div>
+  </div>
+</div></div>
+
+<div class="wrap">
+
+<!-- ===== BOSSES ===== -->
+<section id="bosses">
+  <div class="sec-head">
+    <div>
+      <h2>👹 Все <span>10 боссов</span></h2>
+      <p class="lead">Добил одного — сразу приходит следующий, сильнее. Полоска показывает запас HP: зелёный — разогрев, жёлтый — середина, красный — жесть.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="boss easy">
+      <div class="art"><img src="bosses/boss1-joe.png" alt="Тихий Джо" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🎯'}))"></div>
+      <div class="meta"><div class="num">1 • ЛЕГКИЙ</div><div class="nm">Тихий Джо</div><div class="map">Overpass</div>
+        <div class="hpbar"><i style="width:17%"></i></div><div class="hpnum">18 975 HP</div></div>
+    </div>
+    <div class="boss easy">
+      <div class="art"><img src="bosses/boss2-widow.png" alt="Ледяная Вдова" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🕷️'}))"></div>
+      <div class="meta"><div class="num">2 • ХОЛОД</div><div class="nm">Ледяная Вдова</div><div class="map">Winter</div>
+        <div class="hpbar"><i style="width:20%"></i></div><div class="hpnum">22 770 HP</div></div>
+    </div>
+    <div class="boss easy">
+      <div class="art"><img src="bosses/boss3-ghost.png" alt="Призрак" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'👻'}))"></div>
+      <div class="meta"><div class="num">3 • НЕВИДИМКА</div><div class="nm">Призрак</div><div class="map">Office</div>
+        <div class="hpbar"><i style="width:24%"></i></div><div class="hpnum">27 830 HP</div></div>
+    </div>
+    <div class="boss mid">
+      <div class="art"><img src="bosses/boss4-colonel.png" alt="Полковник" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🪖'}))"></div>
+      <div class="meta"><div class="num">4 • ДИСЦИПЛИНА</div><div class="nm">Полковник</div><div class="map">Mirage</div>
+        <div class="hpbar"><i style="width:29%"></i></div><div class="hpnum">32 890 HP</div></div>
+    </div>
+    <div class="boss mid">
+      <div class="art"><img src="bosses/boss5-rat.png" alt="Крысиный Король" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🐀'}))"></div>
+      <div class="meta"><div class="num">5 • ОРДА</div><div class="nm">Крысиный Король</div><div class="map">Inferno</div>
+        <div class="hpbar"><i style="width:37%"></i></div><div class="hpnum">41 745 HP</div></div>
+    </div>
+    <div class="boss mid">
+      <div class="art"><img src="bosses/boss6-engineer.png" alt="Инженер" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🛠️'}))"></div>
+      <div class="meta"><div class="num">6 • БРОНЯ</div><div class="nm">Инженер</div><div class="map">Vertigo</div>
+        <div class="hpbar"><i style="width:44%"></i></div><div class="hpnum">50 600 HP</div></div>
+    </div>
+    <div class="boss mid">
+      <div class="art"><img src="bosses/boss7-market.png" alt="Чёрный Рынок" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'💼'}))"></div>
+      <div class="meta"><div class="num">7 • ЗОЛОТО</div><div class="nm">Чёрный Рынок</div><div class="map">Tuscan</div>
+        <div class="hpbar"><i style="width:50%"></i></div><div class="hpnum">56 925 HP</div></div>
+    </div>
+    <div class="boss hard">
+      <div class="art"><img src="bosses/boss8-guardian.png" alt="Хранитель Бункера" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🛡️'}))"></div>
+      <div class="meta"><div class="num">8 • ТАНК</div><div class="nm">Хранитель Бункера</div><div class="map">Nuke</div>
+        <div class="hpbar"><i style="width:67%"></i></div><div class="hpnum">75 900 HP</div></div>
+    </div>
+    <div class="boss hard">
+      <div class="art"><img src="bosses/boss9-butcher.png" alt="Мясник" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🔪'}))"></div>
+      <div class="meta"><div class="num">9 • RAGE</div><div class="nm">Мясник</div><div class="map">Dust II</div>
+        <div class="hpbar"><i style="width:83%"></i></div><div class="hpnum">94 875 HP</div></div>
+    </div>
+    <div class="boss final">
+      <div class="art"><img src="bosses/boss10-final.png" alt="Последний Аргумент" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'☢️'}))"></div>
+      <div class="meta"><div class="num">10 • ФИНАЛ</div><div class="nm">Последний Аргумент</div><div class="map">Nuke Final</div>
+        <div class="hpbar"><i style="width:100%"></i></div><div class="hpnum">113 850 HP • легенда</div></div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:10px">💡 Подсказка: HP в виджете совпадает с этим списком. Полоска ниже 25% — у босса «рейдж», но твой урон по нему падает на 20%.</p>
+</section>
+
+<!-- ===== HOW ===== -->
+<section id="how">
+  <div class="sec-head"><div><h2>⚔️ Как играть <span>за 20 секунд</span></h2></div></div>
+  <div class="how">
+    <div class="step"><div class="n">1️⃣</div><b>Зайди на стрим</b><p>twitch.tv/p0krovsky — вечерний эфир по CS2</p></div>
+    <div class="step"><div class="n">2️⃣</div><b>Напиши <code>!удар</code></b><p>Урон 60–120, 5% шанс крита ×3. Кулдаун 90 сек (можно снижать).</p></div>
+    <div class="step"><div class="n">3️⃣</div><b>Фарми и побеждай</b><p>+10 XP за сообщение, +75 XP и +7 🩸 за удар, +200 XP за добивание.</p></div>
+  </div>
+</section>
+
+<!-- ===== COMMANDS ===== -->
+<section>
+  <div class="sec-head"><div><h2>💬 Все <span>команды</span></h2><p class="lead">Пиши с «!» в начале. Основные — для всех, магазин — за Ихор 🩸, модерские — только для модераторов.</p></div></div>
+  <div class="cmds">
+    <div class="cmd"><code>!удар</code><span>бить босса (или !атака, !хит)</span></div>
+    <div class="cmd"><code>!ранг</code><span>твой уровень, титул и бонус</span></div>
+    <div class="cmd"><code>!топ</code><span>топ-5 чата по XP</span></div>
+    <div class="cmd"><code>!урон</code><span>твой урон и место в бою</span></div>
+    <div class="cmd"><code>!баланс</code><span>XP и Ихор 🩸</span></div>
+    <div class="cmd"><code>!статистика</code><span>удары, урон, дуэли, шулер</span></div>
+    <div class="cmd"><code>!достижения</code><span>прогресс ачивок и награды</span></div>
+    <div class="cmd"><code>!плюшки</code><span>что даёт каждый титул</span></div>
+    <div class="cmd"><code>!сезон</code><span>инфа о текущем сезоне</span></div>
+    <div class="cmd"><code>!награда</code><span>призы сезона</span></div>
+    <div class="cmd"><code>!команды</code><span>весь список в чат</span></div>
+
+    <div class="cmd shopc"><code>!магазин</code><span>список покупок за 🩸</span></div>
+    <div class="cmd shopc"><code>!баф</code><span>100 🩸 → +20% урон/награды, −20% кд</span></div>
+    <div class="cmd shopc"><code>!ульта</code><span>500 🩸 → ×2 урон и награды</span></div>
+    <div class="cmd shopc"><code>!артефакт</code><span>200 🩸 → −5% HP босса + XP</span></div>
+    <div class="cmd shopc"><code>!стак</code><span>50 🩸 → +2% за стак, до 5</span></div>
+    <div class="cmd shopc"><code>!заморозка @ник</code><span>150 🩸 → 3 мин без боя</span></div>
+    <div class="cmd shopc"><code>!мойбаф</code><span>активные бафы и таймеры</span></div>
+    <div class="cmd shopc"><code>!хил</code><span>бесплатно, +3% HP боссу (кд 5 мин)</span></div>
+
+    <div class="cmd casino"><code>!дуэль</code><span>1×1, победитель +300 XP</span></div>
+    <div class="cmd casino"><code>!дуэль статус</code><span>очередь и кулдаун дуэлей</span></div>
+    <div class="cmd casino"><code>!шулер</code><span>ставка 200 XP + 20 🩸, шанс ×3</span></div>
+
+    <div class="cmd mods"><code>!участники</code><span>список бойцов</span></div>
+    <div class="cmd mods"><code>!закрыть</code><span>закрыть окно победы</span></div>
+  </div>
+</section>
+
+<!-- ===== SHOP ===== -->
+<section>
+  <div class="sec-head"><div><h2>🛒 Магазин <span>за Ихор 🩸</span></h2><p class="lead">Ихор капает за удары, добивания и дуэли. Покупка бафов имеет общий кулдаун 6 минут.</p></div></div>
+  <div class="shop">
+    <div class="item"><div class="ic">💠</div><h3>Стак</h3><div class="price">50 🩸</div><p>+2% урон, −2% кд, +2% награды за стак. До 5 стаков, 30 мин.</p><div class="cd">Команда: !стак</div></div>
+    <div class="item"><div class="ic">⚡</div><h3>Баф</h3><div class="price">100 🩸</div><p>+20% урон, −20% кд, +20% награды. 7.5 мин.</p><div class="cd">Команда: !баф</div></div>
+    <div class="item"><div class="ic">🧊</div><h3>Заморозка</h3><div class="price">150 🩸</div><p>Цель 3 мин не может бить и писать команды. Главный админ иммунен.</p><div class="cd">Команда: !заморозка @ник</div></div>
+    <div class="item"><div class="ic">🏺</div><h3>Артефакт</h3><div class="price">200 🩸</div><p>Мгновенно −5% HP босса, +300 XP и +5 🩸 за удар на 7.5 мин.</p><div class="cd">Команда: !артефакт</div></div>
+    <div class="item"><div class="ic">🌟</div><h3>Ульта</h3><div class="price">500 🩸</div><p>×2 урон и ×2 награды на 7.5 мин. Для добивания финала.</p><div class="cd">Команда: !ульта</div></div>
+    <div class="item"><div class="ic">❤️</div><h3>Хил босса</h3><div class="price">бесплатно</div><p>+3% HP боссу. Классический троллинг чата, кд 5 мин.</p><div class="cd">Команда: !хил</div></div>
+  </div>
+</section>
+
+<!-- ===== RANKS ===== -->
+<section>
+  <div class="sec-head"><div><h2>🏅 Ранги <span>и бонусы</span></h2><p class="lead">XP капает за сообщения, удары, добивания и дуэли. Чем выше ранг — тем сильнее перк.</p></div></div>
+  <div class="ranks">
+    <div class="rank">👶 <b>Новичок</b> 1 lvl</div>
+    <div class="rank">🥉 <b>Боец</b> 2 • +5% урон</div>
+    <div class="rank">🥈 <b>Сильвер</b> 4 • +10% урон, −5% кд</div>
+    <div class="rank">🥇 <b>Голд</b> 7 • +15% урон, −10% кд, +2% крит</div>
+    <div class="rank">⭐ <b>Лем</b> 10 • +25% урон, щит 20%</div>
+    <div class="rank">🌍 <b>Глобал</b> 15 • +35% урон, щит 40%</div>
+    <div class="rank">👑 <b>Легенда</b> 20 • +50% урон, щит 60%</div>
+    <div class="rank">🦇 <b>Миф</b> 25 • +60% урон, щит 70%</div>
+    <div class="rank">🔱 <b>Божество</b> 30 • +70% урон, щит 80%</div>
+  </div>
+</section>
+
+<!-- ===== PRIZES ===== -->
+<section>
+  <div class="sec-head"><div><h2>🏆 Награды <span>сезона</span></h2><p class="lead">ТОП-3 убийц попадают на виджет на весь следующий сезон — весь чат видит твой ник.</p></div></div>
+  <div class="prizes">
+    <div class="prize">🥇 1 место<br>Скин 300₽ или модерка 3 недели<br><small>Нужно бить и добивать</small></div>
+    <div class="prize">🥈 2 место<br>Скин 200₽ или модерка 2 недели<br><small>Стабильный урон решает</small></div>
+    <div class="prize">🥉 3 место<br>Скин 100₽ или модерка 1 неделя<br><small>Даже новичок может</small></div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section>
+  <div class="sec-head"><div><h2>❓ Частые <span>вопросы</span></h2></div></div>
+  <div class="faq">
+    <details><summary>Почему удар не сработал?</summary><p>Скорее всего кулдаун (90 сек по умолчанию), заморозка от другого зрителя или босс уже добит. Проверь <code>!мойбаф</code> и <code>!ранг</code>.</p></details>
+    <details><summary>Что такое Ихор 🩸?</summary><p>Внутренняя валюта стрима. Капает за удары (+7), добивания (+50), победы в дуэлях (+20). Тратится в магазине: <code>!магазин</code>.</p></details>
+    <details><summary>Как быстро качаться?</summary><p>Пиши в чат (+10 XP раз в 10 сек), бей босса (+75 XP за удар), добивай (+200 XP), играй в дуэли (+300 XP победителю) и шулера.</p></details>
+    <details><summary>Можно ли заморозить стримера?</summary><p>Нет. Главный админ и стример иммунны к заморозке — это защита от троллинга.</p></details>
+    <details><summary>Куда смотреть топ?</summary><p>Виджет на стриме показывает текущий топ-3 по XP, а команда <code>!топ</code> — топ-5 в чате.</p></details>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<div class="cta">
+  <h2>Готов валить боссов?</h2>
+  <p>Стример: Иван Покровский • CS2 • почти каждый вечер</p>
+  <a href="https://twitch.tv/p0krovsky" target="_blank">TWITCH.TV/P0KROVSKY 🔥</a>
+</div>
+
+<footer>Сделано для комьюнити p0krovsky • Чат-боссы v25 • Пиши !удар в чате 💥</footer>
+</div>
+</body>
+</html>
