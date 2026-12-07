@@ -2,1590 +2,368 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Чат-босс + Ранги — v25.15 (hit FX: crit/baf/ult/stack/artifact)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>p0krovsky — ЧАТ-БОССЫ | Гайд по боссам и командам</title>
+<meta name="description" content="Гайд по чат-боссам стрима p0krovsky: 10 боссов с уникальными способностями, все команды, магазин за Ихор, крит/дпс-бафы, дуэли и ранги. Бей босса командой !удар.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--text:#fff;--sub:#ffffffaa;--sub2:#ffffff66;--accent:#FFB300;--red:#FF453A;--green:#30D158}
-body{background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,Arial,sans-serif;width:380px;overflow:hidden;-webkit-font-smoothing:antialiased}
-.widget{border-radius:26px;padding:14px 16px 12px;color:var(--text);position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);background:#14141c;transition:background .6s}
-.widget::before{content:'';position:absolute;inset:0;background:var(--boss-bg,linear-gradient(135deg,#2b2b3a,#14141c));opacity:.9;z-index:0}
-.widget::after{content:'';position:absolute;inset:-40%;background:radial-gradient(circle at 70% 20%,var(--boss-glow,rgba(255,179,0,.35)),transparent 55%);animation:glowPulse 3s ease-in-out infinite;z-index:0;pointer-events:none}
-@keyframes glowPulse{50%{transform:scale(1.15);opacity:.7}}
-.widget.rage::after{background:radial-gradient(circle at 50% 30%,rgba(255,40,40,.55),transparent 60%);animation:ragePulse .7s infinite}
-@keyframes ragePulse{50%{transform:scale(1.25)}}
-.widget.rage{border-color:var(--red);box-shadow:0 0 30px rgba(255,69,58,.6)}
-.inner{position:relative;z-index:2}
-.header{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--sub)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.4}}
-.lvl{margin-left:auto;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px}
-.time{font-weight:700;font-variant-numeric:tabular-nums}
-.rage-badge{display:none;background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;animation:ragePulse .6s infinite}
-.widget.rage .rage-badge{display:block}
-.arena{display:flex;align-items:center;gap:14px;margin-top:10px}
-.boss-art{width:76px;height:76px;flex-shrink:0;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:44px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 24px var(--boss-glow,rgba(255,179,0,.4));animation:floaty 2.4s ease-in-out infinite;position:relative;z-index:3}
-@keyframes floaty{50%{transform:translateY(-7px) rotate(-3deg)}}
-.widget.hit .boss-art{animation:hitShake .3s}
-@keyframes hitShake{25%{transform:translateX(-8px) rotate(-6deg) scale(.92)}50%{transform:translateX(7px) scale(1.05)}75%{transform:translateX(-4px)}}
-
-/* === FX LAYERS === */
-#fx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;border-radius:26px}
-#particles{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;border-radius:26px}
-
-.fx-flash{position:absolute;inset:0;opacity:0;pointer-events:none}
-.fx-flash.white{background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.9),transparent 65%);animation:flashFade .35s ease-out}
-.fx-flash.green{background:radial-gradient(circle at 50% 35%,rgba(166,255,0,.85),transparent 65%);animation:flashFade .45s ease-out}
-.fx-flash.orange{background:radial-gradient(circle at 50% 35%,rgba(255,120,0,.95),transparent 70%);animation:flashFade .5s ease-out}
-.fx-flash.purple{background:radial-gradient(circle at 50% 35%,rgba(200,107,255,.85),transparent 65%);animation:flashFade .45s ease-out}
-.fx-flash.gold{background:radial-gradient(circle at 50% 35%,rgba(255,215,0,.95),transparent 70%);animation:flashFade .5s ease-out}
-.fx-flash.red{background:radial-gradient(circle at 50% 35%,rgba(255,40,40,.95),transparent 70%);animation:flashFade .5s ease-out}
-@keyframes flashFade{0%{opacity:1}100%{opacity:0}}
-
-/* ударная волна */
-.fx-wave{position:absolute;left:50%;top:52%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:3px solid #fff;opacity:.9;pointer-events:none}
-.fx-wave.orange{border-color:#FF7A00;box-shadow:0 0 24px #FF7A00}
-.fx-wave.green{border-color:#A6FF00;box-shadow:0 0 24px #A6FF00}
-.fx-wave.purple{border-color:#C86BFF;box-shadow:0 0 24px #C86BFF}
-.fx-wave.gold{border-color:#FFD700;box-shadow:0 0 24px #FFD700}
-.fx-wave.red{border-color:#FF2828;box-shadow:0 0 24px #FF2828}
-.fx-wave.play{animation:waveExpand .55s ease-out forwards}
-@keyframes waveExpand{0%{transform:scale(.4);opacity:1}100%{transform:scale(3.6);opacity:0}}
-
-/* частицы */
-.particle{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;opacity:1}
-.particle.spark{width:4px;height:4px;border-radius:50%}
-.particle.rect{width:5px;height:9px;border-radius:2px}
-@keyframes particleBurst{
-  0%{transform:translate(0,0) scale(1);opacity:1}
-  100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}
+:root{
+  --bg:#0b0b10;--card:#15151d;--card2:#1b1b25;--line:#ffffff1a;
+  --txt:#fff;--sub:#ffffffa6;--sub2:#ffffff66;
+  --acc:#ffb300;--acc2:#ff6a00;--grn:#30d158;--red:#ff453a;--blue:#78dcff;--purple:#c86bff;
 }
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
+h2 span{color:var(--acc)}
+.lead{color:var(--sub);max-width:760px;font-size:15px}
+.muted{color:var(--sub2);font-size:13px}
 
-/* арт-эффекты */
-.boss-art.fx-crit{animation:hitShake .3s, critGlow .5s ease-out}
-@keyframes critGlow{0%{box-shadow:0 0 0 rgba(255,179,0,0),0 8px 24px rgba(0,0,0,.5)}30%{box-shadow:0 0 40px rgba(255,179,0,.95),0 0 80px rgba(255,255,255,.6),0 8px 24px rgba(0,0,0,.5)}100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 24px var(--boss-glow)}}
-.boss-art.fx-baf{animation:hitShake .3s, bafGlow .6s ease-out}
-@keyframes bafGlow{0%{box-shadow:0 0 0 rgba(166,255,0,0)}40%{box-shadow:0 0 36px rgba(166,255,0,.95),inset 0 0 22px rgba(166,255,0,.5)}100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 24px var(--boss-glow)}}
-.boss-art.fx-ult{animation:hitShake .35s, ultGlow .7s ease-out}
-@keyframes ultGlow{0%{box-shadow:0 0 0 rgba(255,120,0,0)}30%{box-shadow:0 0 50px rgba(255,120,0,1),0 0 90px rgba(255,40,0,.7),inset 0 0 30px rgba(255,180,0,.7)}100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 24px var(--boss-glow)}}
-.boss-art.fx-stack{animation:hitShake .3s, stackGlow .6s ease-out}
-@keyframes stackGlow{0%{box-shadow:0 0 0 rgba(200,107,255,0)}40%{box-shadow:0 0 36px rgba(200,107,255,.95),inset 0 0 22px rgba(200,107,255,.5)}100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 24px var(--boss-glow)}}
-.boss-art.fx-artifact{animation:hitShake .3s, artGlow .7s ease-out}
-@keyframes artGlow{0%{box-shadow:0 0 0 rgba(255,215,0,0)}40%{box-shadow:0 0 44px rgba(255,215,0,.95),inset 0 0 26px rgba(255,215,0,.6)}100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 24px var(--boss-glow)}}
+/* HERO */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:48px 0 32px;text-align:center;
+  background:radial-gradient(700px 340px at 50% -60px,#ff6a0030,transparent),linear-gradient(180deg,#191207,#0b0b10)}
+.hero::after{content:'';position:absolute;inset:auto -10% -60% -10%;height:220px;background:radial-gradient(circle,#ffb30025,transparent 70%);pointer-events:none}
+.badge{display:inline-block;background:#ffffff10;border:1px solid var(--line);padding:6px 14px;border-radius:999px;
+  font-size:12px;font-weight:800;letter-spacing:1px;color:var(--sub)}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:950;letter-spacing:-1.5px;margin:14px 0 8px;line-height:1.05}
+.hero h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sub);font-size:16px;max-width:640px;margin:0 auto}
+.btns{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;font-weight:900;padding:13px 24px;border-radius:14px;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:#ffffff10;color:#fff;border:1px solid var(--line)}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.stat{background:#00000055;border:1px solid var(--line);border-radius:12px;padding:8px 16px;font-size:12px;color:var(--sub)}
+.stat b{font-size:19px;display:block;color:#fff}
 
-.widget.fx-shake{animation:widgetShake .35s}
-@keyframes widgetShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(2px,-1px)}}
-.widget.fx-shake-hard{animation:widgetShakeHard .45s}
-@keyframes widgetShakeHard{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-6px,3px) rotate(-.6deg)}30%{transform:translate(6px,-3px) rotate(.6deg)}45%{transform:translate(-5px,2px) rotate(-.4deg)}60%{transform:translate(5px,-2px) rotate(.4deg)}80%{transform:translate(-2px,1px)}}
+section{padding:32px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 
-.info{flex:1;min-width:0}
-.boss-map{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--accent);text-transform:uppercase}
-.name{font-size:16px;font-weight:900;letter-spacing:-.3px;text-shadow:0 2px 12px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hp-num{font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;margin-top:2px}
-.hp-num b{color:#fff;font-size:15px}
-.bar{margin-top:6px;height:11px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);border-radius:99px;overflow:hidden;position:relative}
-#hp-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#30D158,#A6FF00);transition:width .5s cubic-bezier(.3,1,.3,1);position:relative}
-#hp-fill::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-55deg,rgba(255,255,255,.25) 0 10px,transparent 10px 20px);animation:stripes 1s linear infinite}
-@keyframes stripes{to{transform:translateX(28px)}}
-#hp-fill.mid{background:linear-gradient(90deg,#FFB300,#FFE600)}
-#hp-fill.low{background:linear-gradient(90deg,#FF453A,#FF7A00)}
-.pct-row{display:flex;align-items:center;margin-top:5px}
-.pct{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
-#top{font-size:11.5px;color:#fff;font-weight:600;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:99px;max-width:68%}
-.footer{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12.5px}
-#last-hit{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#last-hit b{color:var(--accent)}
-.hint{background:var(--accent);color:#000;padding:5px 12px;border-radius:999px;font-weight:900;flex-shrink:0;animation:hintPulse 1.8s infinite}
-@keyframes hintPulse{50%{transform:scale(1.07)}}
-.xp-bar{margin-top:10px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:8px 12px;font-size:11.5px}
-.xp-title{font-weight:800;letter-spacing:.8px;color:var(--accent);font-size:10.5px}
-#xp-top{margin-top:4px;display:flex;flex-direction:column;gap:2px;color:#fff}
-#xp-top .row{display:flex;gap:6px;align-items:center}
-#xp-top .pts{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}
+/* BOSSES */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.boss{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;
+  padding:14px;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s,transform .15s;overflow:hidden}
+.boss:hover{transform:translateY(-2px);border-color:#ffffff40}
+.boss .art{width:64px;height:64px;flex-shrink:0;border-radius:14px;background:#00000060;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.boss .art img{width:100%;height:100%;object-fit:cover}
+.boss .art .emoji{font-size:30px}
+.boss .meta{min-width:0;flex:1}
+.boss .num{font-size:11px;font-weight:900;letter-spacing:1px;color:var(--acc)}
+.boss .nm{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boss .map{font-size:11px;color:var(--sub2);letter-spacing:.6px;text-transform:uppercase}
+.boss .hpbar{margin-top:6px;height:5px;border-radius:99px;background:#00000080;overflow:hidden}
+.boss .hpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--grn),#a6ff00)}
+.boss .hpnum{font-size:11px;color:var(--sub);margin-top:3px;font-variant-numeric:tabular-nums}
+.boss .ability{margin-top:8px;font-size:11.5px;line-height:1.4;padding:6px 8px;border-radius:8px;background:#ffb30014;border:1px solid #ffb30033;color:var(--sub)}
+.boss .ability b{color:var(--acc)}
+.boss.easy .hpbar i{background:linear-gradient(90deg,#30d158,#a6ff00)}
+.boss.mid .hpbar i{background:linear-gradient(90deg,#ffb300,#ffe600)}
+.boss.hard .hpbar i{background:linear-gradient(90deg,#ff453a,#ff7a00)}
+.boss.final{border-color:var(--acc);box-shadow:0 0 24px #ffb30025}
+.boss.final .num{color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:1px 8px;border-radius:99px;display:inline-block}
+.boss.final .ability{background:#ff453a14;border-color:#ff453a44}
 
-.msg-counter{margin-top:8px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.3px;text-align:center;color:var(--sub);position:relative;z-index:2}
-.msg-counter b{color:var(--accent);font-size:15px;font-variant-numeric:tabular-nums}
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px}
+.step .n{font-size:26px;line-height:1}
+.step b{display:block;margin:6px 0 2px;font-size:15px}
+.step p{color:var(--sub);font-size:13px}
+.step code{background:var(--acc);color:#000;font-weight:900;padding:2px 8px;border-radius:7px;font-size:13px}
 
-#dmg{position:absolute;right:18px;top:60px;background:#fff;color:#000;font-size:18px;font-weight:900;padding:6px 14px;border-radius:999px;opacity:0;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.4);z-index:6}
-#dmg.crit{background:var(--accent);font-size:22px;box-shadow:0 0 20px var(--accent)}
-#dmg.baf{background:#A6FF00;color:#0a1a00;font-size:20px;box-shadow:0 0 22px #A6FF00}
-#dmg.ult{background:linear-gradient(135deg,#FF7A00,#FF2828);color:#fff;font-size:22px;box-shadow:0 0 26px #FF7A00}
-#dmg.stack{background:#C86BFF;color:#1a0033;font-size:20px;box-shadow:0 0 22px #C86BFF}
-#dmg.artifact{background:linear-gradient(135deg,#FFD700,#FFA500);color:#1a1300;font-size:20px;box-shadow:0 0 22px #FFD700}
-#dmg.show{animation:iosPop 1.1s ease-out}
-@keyframes iosPop{0%{opacity:0;transform:translateY(8px) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-34px) scale(.96)}}
-#dmg.crit.show{animation:critPop 1.2s ease-out}
-@keyframes critPop{0%{opacity:0;transform:translateY(8px) scale(.6) rotate(-4deg)}12%{opacity:1;transform:translateY(0) scale(1.4) rotate(2deg)}30%{transform:scale(1.2) rotate(0)}100%{opacity:0;transform:translateY(-46px) scale(.9)}}
+/* COMMANDS */
+.cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;display:flex;gap:8px;align-items:baseline}
+.cmd code{background:#ffffff14;border:1px solid var(--line);padding:1px 8px;border-radius:7px;color:var(--acc);font-weight:800;font-size:12.5px;white-space:nowrap}
+.cmd span{color:var(--sub)}
+.cmd.mods{border-color:#ff453a55}
+.cmd.mods code{color:var(--red);border-color:#ff453a55}
+.cmd.casino code{color:var(--purple);border-color:#c86bff55}
+.cmd.shopc code{color:var(--blue);border-color:#78dcff55}
 
-#lvlup{position:absolute;left:50%;top:40%;transform:translateX(-50%);background:linear-gradient(135deg,#FFB300,#FF6A00);color:#000;font-weight:900;font-size:16px;padding:10px 20px;border-radius:18px;display:none;z-index:9;box-shadow:0 8px 30px rgba(255,179,0,.6);white-space:nowrap}
-#lvlup.show{display:block;animation:lvlPop 2.4s ease-out}
-@keyframes lvlPop{0%{opacity:0;transform:translateX(-50%) scale(.6)}12%{opacity:1;transform:translateX(-50%) scale(1.08)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
-#win{position:absolute;inset:0;background:rgba(10,10,16,.92);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;z-index:8;padding:16px;overflow:hidden}
-.confetti{position:absolute;top:-12px;width:8px;height:14px;opacity:.9;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(560px) rotate(720deg)}}
-#win h2{font-size:20px;font-weight:900}
-#win p{font-size:13px;color:var(--sub);margin-top:4px}
-#win .check{width:52px;height:52px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:8px;color:#fff;box-shadow:0 0 24px var(--green)}
-#win-list{margin-top:8px;max-height:130px;overflow-y:auto;width:100%;background:rgba(255,255,255,.08);border-radius:14px;padding:8px 12px;font-size:12.5px;text-align:left}
-#win-list ol{margin-left:18px;display:flex;flex-direction:column;gap:2px}
-#winner{margin-top:8px;font-size:15px;font-weight:900;color:var(--accent);display:none}
-#win-btns{display:flex;gap:8px;margin-top:10px}
-#win-btns button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
-#demo{margin-top:8px;display:none;gap:6px;flex-wrap:wrap}
-#demo button{flex:1;min-width:70px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--sub);border-radius:12px;padding:7px;font-size:12px;font-weight:600;cursor:pointer}
-#status{font-size:10.5px;margin-top:6px;text-align:center;font-weight:600;position:relative;z-index:2}
-#debug{display:none;font-size:11px;background:rgba(0,0,0,.6);border-radius:12px;padding:8px;margin-top:8px;max-height:150px;overflow-y:auto;position:relative;z-index:2}
-#buffs{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.buff-pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25);display:none}
-.buff-pill.on{display:inline-block}
-.buff-pill.baf{color:#A6FF00;border-color:#A6FF00}
-.buff-pill.ult{color:#FF7A00;border-color:#FF7A00}
-.buff-pill.heal{color:#78DCFF;border-color:#78DCFF}
-.buff-pill.artifact{color:#ffcc66;border-color:#ffcc66}
-.buff-pill.stacker{color:#C86BFF;border-color:#C86BFF}
-.buff-pill.frozen{color:#78DCFF;border-color:#78DCFF}
-.buff-pill.boss-shield{color:#FFB300;border-color:#FFB300}
-.buff-pill.boss-invuln{color:#FF453A;border-color:#FF453A}
+/* SHOP */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.item .ic{font-size:24px}
+.item h3{font-size:15px;font-weight:900}
+.item .price{font-size:12px;font-weight:800;color:var(--acc)}
+.item p{font-size:12.5px;color:var(--sub)}
+.item .cd{font-size:11px;color:var(--sub2)}
+.item.new{border-color:var(--acc);box-shadow:0 0 18px #ffb30022}
+.item.new .price{color:#ffd700}
+
+/* RANKS */
+.rank-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px}
+.rk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.rk .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rk .name{font-size:13.5px;font-weight:900}
+.rk .lvl{font-size:11px;font-weight:800;color:var(--acc);background:#ffb30014;border:1px solid #ffb30033;padding:1px 8px;border-radius:99px}
+.rk .perks{font-size:11.5px;color:var(--sub);line-height:1.45}
+.rk .perks b{color:#fff;font-weight:700}
+.rank-note{margin-top:12px;background:#ffffff08;border:1px dashed #ffffff30;border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--sub)}
+.rank-note b{color:var(--acc)}
+
+/* PRIZES */
+.prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.prize{background:linear-gradient(135deg,#ffb300,#ff6a00);color:#000;border-radius:16px;padding:16px;font-weight:800;font-size:14px}
+.prize small{font-weight:600;opacity:.8;font-size:12px}
+
+/* FAQ */
+.faq{display:grid;gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+details summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:'＋ ';color:var(--acc)}
+details[open] summary::before{content:'− '}
+details p{margin-top:8px;color:var(--sub);font-size:13.5px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:20px;padding:26px;text-align:center;color:#000;margin:8px 0 20px}
+.cta h2{color:#000;margin-bottom:4px}
+.cta p{opacity:.85;font-size:14px}
+.cta a{display:inline-block;background:#000;color:var(--acc);font-weight:900;padding:13px 26px;border-radius:13px;margin-top:14px}
+
+footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;border-top:1px solid var(--line);margin-top:10px}
+
+@media(max-width:600px){
+  .hero{padding:32px 0 24px}
+  .grid{grid-template-columns:1fr}
+  .boss{flex-direction:row;text-align:left;padding:12px}
+  .boss .art{width:56px;height:56px}
+  .boss .nm{font-size:14px}
+}
 </style>
 </head>
 <body>
-<div class="widget" id="w">
-<div class="inner">
-  <div id="fx"></div>
-  <div id="particles"></div>
-  <div id="dmg">−142</div>
-  <div id="lvlup">⬆️ LVL UP!</div>
-  <div class="header"><span class="dot"></span>ЧАТ-БОСС <span class="rage-badge">🔥 RAGE</span><span class="lvl" id="lvl">Overpass • 1/10</span><span class="time" id="clock">9:41</span></div>
 
-  <div class="msg-counter" id="msg-counter">
-    💬 Сообщений за стрим: <b id="msg-count">0</b>
+<!-- ===== HERO ===== -->
+<div class="hero"><div class="wrap">
+  <div class="badge">🔴 TWITCH.TV/P0KROVSKY • CS2 • ВЕЧЕРАМИ</div>
+  <h1>ЧАТ-<span>БОССЫ</span></h1>
+  <p>Ты не просто смотришь стрим — ты рейд. Весь чат бьёт одного босса командой <b style="color:#fff">!удар</b>. 10 боссов с уникальными способностями, ранги, Ихор 🩸, бафы и скины для ТОП-3.</p>
+  <div class="btns">
+    <a class="btn" href="https://twitch.tv/p0krovsky" target="_blank">Смотреть и бить 🔥</a>
+    <a class="btn ghost" href="#bosses">Гайд по боссам</a>
   </div>
+  <div class="stats">
+    <div class="stat"><b>10</b>боссов</div>
+    <div class="stat"><b>~114K</b>HP у финала</div>
+    <div class="stat"><b>90 сек</b>кулдаун удара*</div>
+    <div class="stat"><b>300₽</b>скин за 1 место</div>
+  </div>
+</div></div>
 
-  <div class="arena">
-    <div class="boss-art" id="boss-art"><img id="face-img" onerror="this.style.display='none';document.getElementById('face').style.display='block'" alt="" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))"><span id="face" style="display:none">🎯</span></div>
-    <div class="info">
-      <div class="boss-map" id="boss-map">Overpass</div>
-      <div class="name" id="name">Тихий Джо</div>
-      <div class="hp-num"><b id="hp">6 000</b> / <span id="max">6 000</span></div>
-      <div class="bar"><div id="hp-fill"></div></div>
-      <div class="pct-row"><div class="pct" id="pct">100%</div><div id="top">👑 —</div></div>
+<div class="wrap">
+
+<!-- ===== BOSSES ===== -->
+<section id="bosses">
+  <div class="sec-head">
+    <div>
+      <h2>👹 Все <span>10 боссов</span></h2>
+      <p class="lead">Добил одного — сразу приходит следующий, сильнее. У каждого — своя пассивка/способность, которая может сработать в бою. Полоска показывает запас HP: зелёный — разогрев, жёлтый — середина, красный — жесть.</p>
     </div>
   </div>
-  <div class="footer"><div id="last-hit">Напиши <b>!удар</b> чтобы бить 💥</div><div class="hint">!удар</div></div>
-  <div id="buffs">
-    <span class="buff-pill baf" id="buff-baf">⚡ БАФ <span id="buff-baf-t">0:00</span></span>
-    <span class="buff-pill ult" id="buff-ult">🌟 УЛЬТА <span id="buff-ult-t">0:00</span></span>
-    <span class="buff-pill artifact" id="buff-artifact">🏺 АРТЕФАКТ <span id="buff-artifact-t">0:00</span></span>
-    <span class="buff-pill stacker" id="buff-stacker">💠 СТАК <span id="buff-stacker-n">×0</span> <span id="buff-stacker-t">0:00</span></span>
-    <span class="buff-pill frozen" id="buff-frozen">🧊 ЗАМОРОЗКА <span id="buff-frozen-t">0:00</span></span>
-    <span class="buff-pill heal" id="buff-heal">❤️ ХИЛ <span id="buff-heal-t">готов</span></span>
-    <span class="buff-pill boss-shield" id="buff-boss-shield">🛡️ ЩИТ БОССА <span id="buff-boss-shield-t">0:00</span></span>
-    <span class="buff-pill boss-invuln" id="buff-boss-invuln">♾️ НЕУЯЗВ. <span id="buff-boss-invuln-t">0:00</span></span>
+  <div class="grid">
+
+    <div class="boss easy">
+      <div class="art"><img src="bosses/boss1-joe.png" alt="Тихий Джо" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🎯'}))"></div>
+      <div class="meta"><div class="num">1 • ЛЕГКИЙ</div><div class="nm">Тихий Джо</div><div class="map">Overpass</div>
+        <div class="hpbar"><i style="width:17%"></i></div><div class="hpnum">18 975 HP</div>
+        <div class="ability"><b>🎯 Тихушник:</b> 5% — хилится на <b>10% макс HP</b> после удара.</div>
+      </div>
+    </div>
+
+    <div class="boss easy">
+      <div class="art"><img src="bosses/boss2-widow.png" alt="Ледяная Вдова" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🕷️'}))"></div>
+      <div class="meta"><div class="num">2 • ХОЛОД</div><div class="nm">Ледяная Вдова</div><div class="map">Winter</div>
+        <div class="hpbar"><i style="width:20%"></i></div><div class="hpnum">22 770 HP</div>
+        <div class="ability"><b>🧊 Лёд:</b> 10% — замораживает атакующего на <b>2 мин</b> (без ударов и бафов).</div>
+      </div>
+    </div>
+
+    <div class="boss easy">
+      <div class="art"><img src="bosses/boss3-ghost.png" alt="Призрак" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'👻'}))"></div>
+      <div class="meta"><div class="num">3 • НЕВИДИМКА</div><div class="nm">Призрак</div><div class="map">Office</div>
+        <div class="hpbar"><i style="width:24%"></i></div><div class="hpnum">27 830 HP</div>
+        <div class="ability"><b>👻 Уклонение:</b> 5% — уворачивается от удара (<b>0 урона</b>, XP/🩸 не капают).</div>
+      </div>
+    </div>
+
+    <div class="boss mid">
+      <div class="art"><img src="bosses/boss4-colonel.png" alt="Полковник" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🪖'}))"></div>
+      <div class="meta"><div class="num">4 • ДИСЦИПЛИНА</div><div class="nm">Полковник</div><div class="map">Mirage</div>
+        <div class="hpbar"><i style="width:29%"></i></div><div class="hpnum">32 890 HP</div>
+        <div class="ability"><b>🛡️ Приказ:</b> 3% — щит на <b>2 мин</b>, урон по нему −70%.</div>
+      </div>
+    </div>
+
+    <div class="boss mid">
+      <div class="art"><img src="bosses/boss5-rat.png" alt="Крысиный Король" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🐀'}))"></div>
+      <div class="meta"><div class="num">5 • ОРДА</div><div class="nm">Крысиный Король</div><div class="map">Inferno</div>
+        <div class="hpbar"><i style="width:37%"></i></div><div class="hpnum">41 745 HP</div>
+        <div class="ability"><b>🐀 Кража:</b> 5% — крадёт <b>100 XP и 10 🩸</b> у атакующего.</div>
+      </div>
+    </div>
+
+    <div class="boss mid">
+      <div class="art"><img src="bosses/boss6-engineer.png" alt="Инженер" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🛠️'}))"></div>
+      <div class="meta"><div class="num">6 • БРОНЯ</div><div class="nm">Инженер</div><div class="map">Vertigo</div>
+        <div class="hpbar"><i style="width:44%"></i></div><div class="hpnum">50 600 HP</div>
+        <div class="ability"><b>🛠️ Ловушка:</b> 3% — ловушка на <b>5 мин</b>: без ударов, шулера и дуэлей.</div>
+      </div>
+    </div>
+
+    <div class="boss mid">
+      <div class="art"><img src="bosses/boss7-market.png" alt="Чёрный Рынок" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'💼'}))"></div>
+      <div class="meta"><div class="num">7 • ЗОЛОТО</div><div class="nm">Чёрный Рынок</div><div class="map">Tuscan</div>
+        <div class="hpbar"><i style="width:50%"></i></div><div class="hpnum">56 925 HP</div>
+        <div class="ability"><b>💼 Обнуление:</b> 3% — снимает <b>все бафы</b> с атакующего (включая стаки, крит-заряды и ДПС).</div>
+      </div>
+    </div>
+
+    <div class="boss hard">
+      <div class="art"><img src="bosses/boss8-guardian.png" alt="Хранитель Бункера" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🛡️'}))"></div>
+      <div class="meta"><div class="num">8 • ТАНК</div><div class="nm">Хранитель Бункера</div><div class="map">Nuke</div>
+        <div class="hpbar"><i style="width:67%"></i></div><div class="hpnum">75 900 HP</div>
+        <div class="ability"><b>♾️ Неуязвимость:</b> каждый <b>15-й удар</b> — 2 мин неуязвимости; 2% — хил на нанесённый урон.</div>
+      </div>
+    </div>
+
+    <div class="boss hard">
+      <div class="art"><img src="bosses/boss9-butcher.png" alt="Мясник" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🔪'}))"></div>
+      <div class="meta"><div class="num">9 • RAGE</div><div class="nm">Мясник</div><div class="map">Dust II</div>
+        <div class="hpbar"><i style="width:83%"></i></div><div class="hpnum">94 875 HP</div>
+        <div class="ability"><b>🔪 Регенерация:</b> пассивно <b>+1% макс HP каждые 5 минут</b>.</div>
+      </div>
+    </div>
+
+    <div class="boss final">
+      <div class="art"><img src="bosses/boss10-final.png" alt="Последний Аргумент" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'☢️'}))"></div>
+      <div class="meta"><div class="num">10 • ФИНАЛ</div><div class="nm">Последний Аргумент</div><div class="map">Nuke Final</div>
+        <div class="hpbar"><i style="width:100%"></i></div><div class="hpnum">113 850 HP • легенда</div>
+        <div class="ability"><b>☢️ Арсенал:</b> 3% — ослепляет <b>3 последних</b> бойцов на 3 мин; 10% — снимает <b>все бафы у всех</b>; каждый <b>30-й удар</b> — +5000 HP.</div>
+      </div>
+    </div>
+
   </div>
-  <div class="xp-bar"><div class="xp-title">🏆 ТОП ЧАТА • <span id="season">сезон 2026-11</span> • !ранг — твой уровень • !магазин — покупки</div><div id="xp-top">Пока тихо… напиши в чат!</div></div>
-  <div id="win"><div class="check">✓</div><h2>Босс повержен!</h2><p id="win-text"></p><div id="win-list"></div><div id="winner"></div><div id="win-btns"><button onclick="copyParticipants()">📋 Копировать</button></div></div>
-  <div id="demo">
-    <button onclick="simulateHit()">Тест удар</button>
-    <button onclick="demoFx('crit')">КРИТ</button>
-    <button onclick="demoFx('baf')">БАФ</button>
-    <button onclick="demoFx('ult')">УЛЬТА</button>
-    <button onclick="demoFx('stack')">СТАК</button>
-    <button onclick="demoFx('artifact')">АРТЕФАКТ</button>
-    <button onclick="testModCommands()">Тест модов</button>
-    <button onclick="resetBoss('кнопка')">Новый босс</button>
+  <p class="muted" style="margin-top:10px">💡 Подсказка: HP в виджете совпадает с этим списком. Полоска ниже 25% — у босса «рейдж», но твой урон по нему падает на 20%. Способности срабатывают автоматически, шанс указан в описании. *Базовый КД удара — 90 сек, но его можно снизить бафом ДПС до 5 сек.</p>
+</section>
+
+<!-- ===== HOW ===== -->
+<section id="how">
+  <div class="sec-head"><div><h2>⚔️ Как играть <span>за 20 секунд</span></h2></div></div>
+  <div class="how">
+    <div class="step"><div class="n">1️⃣</div><b>Зайди на стрим</b><p>twitch.tv/p0krovsky — вечерний эфир по CS2</p></div>
+    <div class="step"><div class="n">2️⃣</div><b>Напиши <code>!удар</code></b><p>Урон 60–120, 5% шанс крита ×3. Кулдаун 90 сек (можно снижать).</p></div>
+    <div class="step"><div class="n">3️⃣</div><b>Фарми и побеждай</b><p>+10 XP за сообщение, +75 XP и +7 🩸 за удар, +200 XP за добивание.</p></div>
   </div>
-  <div id="status">Подключение к Streamer.bot…</div>
-  <div id="debug"><b>DEBUG (?debug=1):</b><div>ws: <span id="debug-ws">—</span></div><div id="debug-log"></div></div>
+</section>
+
+<!-- ===== COMMANDS ===== -->
+<section>
+  <div class="sec-head"><div><h2>💬 Все <span>команды</span></h2><p class="lead">Пиши с «!» в начале. Основные — для всех, магазин — за Ихор 🩸, модерские — только для модераторов. Во время разминирования бомбы (раз в 15 мин) можно написать одну букву под звёздочкой и получить 300 🩸 + 200 XP.</p></div></div>
+  <div class="cmds">
+    <div class="cmd"><code>!удар</code><span>бить босса (или !атака, !хит)</span></div>
+    <div class="cmd"><code>!ранг</code><span>твой уровень, титул и бонус</span></div>
+    <div class="cmd"><code>!топ</code><span>топ-5 чата по XP</span></div>
+    <div class="cmd"><code>!урон</code><span>твой урон и место в бою</span></div>
+    <div class="cmd"><code>!баланс</code><span>XP и Ихор 🩸</span></div>
+    <div class="cmd"><code>!статистика</code><span>удары, урон, дуэли, шулер</span></div>
+    <div class="cmd"><code>!достижения</code><span>прогресс ачивок и награды</span></div>
+    <div class="cmd"><code>!плюшки</code><span>что даёт каждый титул</span></div>
+    <div class="cmd"><code>!сезон</code><span>инфа о текущем сезоне</span></div>
+    <div class="cmd"><code>!награда</code><span>призы сезона</span></div>
+    <div class="cmd"><code>!команды</code><span>весь список в чат</span></div>
+
+    <div class="cmd shopc"><code>!магазин</code><span>список покупок за 🩸</span></div>
+    <div class="cmd shopc"><code>!баф</code><span>100 🩸 → +20% урон/награды, −20% кд</span></div>
+    <div class="cmd shopc"><code>!ульта</code><span>500 🩸 → ×2 урон и награды</span></div>
+    <div class="cmd shopc"><code>!артефакт</code><span>200 🩸 → −5% HP босса + XP</span></div>
+    <div class="cmd shopc"><code>!стак</code><span>50 🩸 → +2% за стак, до 5</span></div>
+    <div class="cmd shopc"><code>!крит</code><span>2000 🩸 → следующие 25 ударов крит</span></div>
+    <div class="cmd shopc"><code>!дпс</code><span>3000 🩸 → кд !удар 5 сек на 5 мин</span></div>
+    <div class="cmd shopc"><code>!заморозка @ник</code><span>150 🩸 → 3 мин без боя</span></div>
+    <div class="cmd shopc"><code>!мойбаф</code><span>активные бафы, дебаффы и таймеры</span></div>
+    <div class="cmd shopc"><code>!хил</code><span>бесплатно, +3% HP боссу (кд 5 мин)</span></div>
+
+    <div class="cmd casino"><code>!дуэль</code><span>1×1, победитель +300 XP</span></div>
+    <div class="cmd casino"><code>!дуэль статус</code><span>очередь и кулдаун дуэлей</span></div>
+    <div class="cmd casino"><code>!шулер</code><span>ставка 500 XP + 50 🩸, шанс ×3, кд 2 мин</span></div>
+
+    <div class="cmd mods"><code>!участники</code><span>список бойцов</span></div>
+    <div class="cmd mods"><code>!закрыть</code><span>закрыть окно победы</span></div>
+  </div>
+</section>
+
+<!-- ===== SHOP ===== -->
+<section>
+  <div class="sec-head"><div><h2>🛒 Магазин <span>за Ихор 🩸</span></h2><p class="lead">Ихор капает за удары, добивания и дуэли. Покупка бафов имеет общий кулдаун <b style="color:#fff">30 секунд</b>.</p></div></div>
+  <div class="shop">
+    <div class="item"><div class="ic">💠</div><h3>Стак</h3><div class="price">50 🩸</div><p>+2% урон, −2% кд, +2% награды за стак. До 5 стаков, 30 мин.</p><div class="cd">Команда: !стак</div></div>
+    <div class="item"><div class="ic">⚡</div><h3>Баф</h3><div class="price">100 🩸</div><p>+20% урон, −20% кд, +20% награды. 7.5 мин.</p><div class="cd">Команда: !баф</div></div>
+    <div class="item"><div class="ic">🧊</div><h3>Заморозка</h3><div class="price">150 🩸</div><p>Цель 3 мин не может бить и писать команды. Главный админ иммунен.</p><div class="cd">Команда: !заморозка @ник</div></div>
+    <div class="item"><div class="ic">🏺</div><h3>Артефакт</h3><div class="price">200 🩸</div><p>Мгновенно −5% HP босса, +300 XP и +5 🩸 за удар на 7.5 мин.</p><div class="cd">Команда: !артефакт</div></div>
+    <div class="item"><div class="ic">🌟</div><h3>Ульта</h3><div class="price">500 🩸</div><p>×2 урон и ×2 награды на 7.5 мин. Для добивания финала.</p><div class="cd">Команда: !ульта</div></div>
+    <div class="item new"><div class="ic">🎯</div><h3>Крит-заряд</h3><div class="price">2000 🩸</div><p>Следующие <b>25 ударов</b> гарантированно крит ×3. Заряды копятся, снимаются боссами 7 и 10.</p><div class="cd">Команда: !крит</div></div>
+    <div class="item new"><div class="ic">⚡</div><h3>ДПС</h3><div class="price">3000 🩸</div><p>Кулдаун <b>!удар</b> снижается до <b>5 секунд</b> на 5 минут. Идеально для финала.</p><div class="cd">Команда: !дпс</div></div>
+    <div class="item"><div class="ic">❤️</div><h3>Хил босса</h3><div class="price">бесплатно</div><p>+3% HP боссу. Классический троллинг чата, кд 5 мин.</p><div class="cd">Команда: !хил</div></div>
+  </div>
+</section>
+
+<!-- ===== RANKS ===== -->
+<section>
+  <div class="sec-head"><div><h2>🏅 Ранги <span>и бонусы</span></h2><p class="lead">XP капает за сообщения (+10 раз в 10 сек), удары (+75), добивания (+200), победы в дуэлях (+300) и шулера. Чем выше ранг — тем сильнее пассивный перк. Перки складываются с бафами из магазина.</p></div></div>
+  <div class="rank-table">
+    <div class="rk"><div class="top"><span class="name">👶 Новичок</span><span class="lvl">1 lvl</span></div><div class="perks">Без бонусов — только начинаешь путь.</div></div>
+    <div class="rk"><div class="top"><span class="name">🥉 Боец</span><span class="lvl">2 lvl</span></div><div class="perks"><b>+5% урон</b> по боссу.</div></div>
+    <div class="rk"><div class="top"><span class="name">🥈 Сильвер</span><span class="lvl">4 lvl</span></div><div class="perks"><b>+10% урон</b>, <b>−5% кд</b>, <b>+1% крит</b>.</div></div>
+    <div class="rk"><div class="top"><span class="name">🥇 Голд</span><span class="lvl">7 lvl</span></div><div class="perks"><b>+15% урон</b>, <b>−10% кд</b>, <b>+2% крит</b>.</div></div>
+    <div class="rk"><div class="top"><span class="name">⭐ Лем</span><span class="lvl">10 lvl</span></div><div class="perks"><b>+25% урон</b>, <b>−20% кд</b>, <b>+3% крит</b>, <b>щит 20%</b> (режет потери XP/🩸 в дуэлях).</div></div>
+    <div class="rk"><div class="top"><span class="name">🌍 Глобал</span><span class="lvl">15 lvl</span></div><div class="perks"><b>+35% урон</b>, <b>−30% кд</b>, <b>+5% крит</b>, <b>щит 40%</b>.</div></div>
+    <div class="rk"><div class="top"><span class="name">👑 Легенда</span><span class="lvl">20 lvl</span></div><div class="perks"><b>+50% урон</b>, <b>−40% кд</b>, <b>+8% крит</b>, <b>щит 60%</b>.</div></div>
+    <div class="rk"><div class="top"><span class="name">🦇 Миф</span><span class="lvl">25 lvl</span></div><div class="perks"><b>+60% урон</b>, <b>−50% кд</b>, <b>+10% крит</b>, <b>щит 70%</b>.</div></div>
+    <div class="rk"><div class="top"><span class="name">🔱 Божество</span><span class="lvl">30 lvl</span></div><div class="perks"><b>+70% урон</b>, <b>−60% кд</b>, <b>+15% крит</b>, <b>щит 80%</b>. Максимальный ранг сезона.</div></div>
+  </div>
+  <div class="rank-note">
+    <b>Как работает XP:</b> нужно <b>100 × lvl × (lvl−1) / 2</b> XP для следующего уровня. То есть 2 lvl — 100 XP, 4 lvl — 600 XP, 7 lvl — 2 100 XP, 10 lvl — 4 500 XP, 20 lvl — 19 000 XP, 30 lvl — 43 500 XP.<br>
+    <b>Перки:</b> «урон» — множитель к твоему удару по боссу; «кд» — сокращение перезарядки удара; «крит» — дополнительный шанс крита ×3; «щит» — сколько XP/🩸 ты не теряешь при проигрыше в дуэли. Все перки складываются с магазинными бафами (<code>!баф</code>, <code>!ульта</code>, <code>!стак</code>, <code>!крит</code>, <code>!дпс</code>).
+  </div>
+</section>
+
+<!-- ===== PRIZES ===== -->
+<section>
+  <div class="sec-head"><div><h2>🏆 Награды <span>сезона</span></h2><p class="lead">ТОП-3 убийц попадают на виджет на весь следующий сезон — весь чат видит твой ник.</p></div></div>
+  <div class="prizes">
+    <div class="prize">🥇 1 место<br>Скин 300₽ или модерка 3 недели<br><small>Нужно бить и добивать</small></div>
+    <div class="prize">🥈 2 место<br>Скин 200₽ или модерка 2 недели<br><small>Стабильный урон решает</small></div>
+    <div class="prize">🥉 3 место<br>Скин 100₽ или модерка 1 неделя<br><small>Даже новичок может</small></div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section>
+  <div class="sec-head"><div><h2>❓ Частые <span>вопросы</span></h2></div></div>
+  <div class="faq">
+    <details><summary>Почему удар не сработал?</summary><p>Возможные причины: кулдаун (90 сек по умолчанию; с бафом <code>!дпс</code> — 5 сек), заморозка от другого зрителя, ловушка Инженера, ослепление от Последнего Аргумента, неуязвимость Хранителя или босс уже добит. Проверь <code>!мойбаф</code> — там видны все твои дебаффы и таймеры.</p></details>
+    <details><summary>Почему босс хилится?</summary><p>У некоторых боссов есть пассивки: Тихий Джо хилится на 10% после удара (5%), Хранитель Бункера восстанавливает нанесённый урон (2%) и получает неуязвимость каждый 15-й удар, Мясник регенерирует 1% каждые 5 минут, а Последний Аргумент лечится на 5000 HP каждый 30-й удар.</p></details>
+    <details><summary>Что такое Ихор 🩸?</summary><p>Внутренняя валюта стрима. Капает за удары (+7), добивания (+50), победы в дуэлях (+20). Тратится в магазине: <code>!магазин</code>.</p></details>
+    <details><summary>Как быстро качаться?</summary><p>Пиши в чат (+10 XP раз в 10 сек), бей босса (+75 XP за удар), добивай (+200 XP), играй в дуэли (+300 XP победителю) и шулера (риск, но ×3, кд 2 мин). Также лови бомбу-разминирование раз в 15 минут — 300 🩸 + 200 XP за правильную букву.</p></details>
+    <details><summary>Что такое бомба-разминирование?</summary><p>Раз в 15 минут бот пишет в чат код из 6 букв, где одна буква скрыта звёздочкой (например, <code>AB*DEF</code>). Нужно угадать скрытую букву и написать её в чат (одну букву). Первый правильный ответ получает <b>300 🩸 + 200 XP</b>. Попытка раз в 7 секунд.</p></details>
+    <details><summary>Можно ли заморозить стримера?</summary><p>Нет. Главный админ и стример иммунны к заморозке — это защита от троллинга. Но способности боссов (Вдова, Инженер, Последний Аргумент) действуют на всех.</p></details>
+    <details><summary>Куда смотреть топ?</summary><p>Виджет на стриме показывает текущий топ-3 по XP, а команда <code>!топ</code> — топ-5 в чате.</p></details>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<div class="cta">
+  <h2>Готов валить боссов?</h2>
+  <p>Стример: Иван Покровский • CS2 • почти каждый вечер</p>
+  <a href="https://twitch.tv/p0krovsky" target="_blank">TWITCH.TV/P0KROVSKY 🔥</a>
 </div>
+
+<footer>Сделано для комьюнити p0krovsky • Чат-боссы v25.16 (крит/дпс-бафы, кд магазина 30 сек) • Пиши !удар в чате 💥</footer>
 </div>
-<script>
-const CONFIG = {
-  minDmg: 60, maxDmg: 120, critChance: 0.05, cooldownSec: 90,
-  lvlupSec: 3,
-  wsUrl: "ws://127.0.0.1:8080/",
-  chatActionName: "Boss Say",
-  mainAdmin: "p0krovsky",
-  modNicks: ["p0krovsky", "ivan2296", "kammon_"],
-  broadcasterLogin: "p0krovsky",
-  allowAllParticipants: false,
-  xpPerMsg: 10, xpHitBonus: 75, xpKiller: 200, xpTop1: 150, xpCooldown: 10,
-  duelCooldownSec: 30,
-  duelWinnerXP: 300, duelLoserXP: 300,
-  ichorHit: 7, ichorKillBonus: 50, ichorDuelWin: 20, ichorDuelLose: 10,
-
-  shop: {
-    buyCooldownSec: 360,
-    baf:   { cost: 100, durSec: 450, dmgMul: 1.20, cdMul: 0.80, rewardMul: 1.20, title: "⚡ БАФ" },
-    ult:   { cost: 500, durSec: 450, dmgMul: 2.00, rewardMul: 2.00, title: "🌟 УЛЬТА" },
-    artifact: { cost: 200, pctHp: 0.05, xpBonus: 300, durSec: 450, ichorBonus: 5, title: "🏺 АРТЕФАКТ" },
-    stacker: { cost: 50, durSec: 1800, maxStacks: 5, dmgPct: 0.02, cdPct: 0.02, rewardPct: 0.02, title: "💠 СТАК" },
-    freeze: { cost: 150, durSec: 180, title: "🧊 ЗАМОРОЗКА" }
-  },
-
-  heal: { pct: 0.03, cooldownSec: 300 },
-
-  bomb: {
-    intervalSec: 900, windowSec: 240, rewardIchor: 300, rewardXP: 200,
-    historyLimit: 5000, codeLength: 6, starsCount: 1, guessCooldownSec: 7, pauseAfterWinSec: 180
-  },
-
-  gambler: { xpCost: 500, ichorCost: 50, winChance: 0.25, multiplier: 2, cooldownSec: 120, noTwoWinsInRow: false },
-
-  achievements: {
-    damage:  { step: 5000, xp: 50,  ichor: 25,  title: "Урон по боссу" },
-    messages:{ step: 200,  xp: 100, ichor: 50,  title: "Сообщения" },
-    gambler: { step: 5,    xp: 50,  ichor: 25,  title: "Шулер" },
-    duels:   { step: 5,    xp: 100, ichor: 50,  title: "Дуэли" },
-    hits:    { step: 50,   xp: 200, ichor: 100, title: "Удары по боссу" }
-  },
-
-  bosses: [
-    {name:"Тихий Джо", map:"Overpass", hp:18975, img:"bosses/boss1-joe.png", face:"🎯", bg:"linear-gradient(135deg,#5a3a00,#1a1200)", glow:"rgba(255,190,0,.5)"},
-    {name:"Ледяная Вдова", map:"Winter", hp:22770, img:"bosses/boss2-widow.png", face:"🕷️", bg:"linear-gradient(135deg,#0a3d62,#06121f)", glow:"rgba(120,220,255,.5)"},
-    {name:"Призрак", map:"Office", hp:27830, img:"bosses/boss3-ghost.png", face:"👻", bg:"linear-gradient(135deg,#4a1a6b,#12061f)", glow:"rgba(200,120,255,.55)"},
-    {name:"Полковник", map:"Mirage", hp:32890, img:"bosses/boss4-colonel.png", face:"🪖", bg:"linear-gradient(135deg,#3a4a1a,#141408)", glow:"rgba(180,255,100,.4)"},
-    {name:"Крысиный Король", map:"Inferno", hp:41745, img:"bosses/boss5-rat.png", face:"🐀", bg:"linear-gradient(135deg,#6b2a00,#1f0d00)", glow:"rgba(255,120,0,.55)"},
-    {name:"Инженер", map:"Vertigo", hp:50600, img:"bosses/boss6-engineer.png", face:"🛠️", bg:"linear-gradient(135deg,#37474F,#0d1417)", glow:"rgba(160,200,220,.45)"},
-    {name:"Чёрный Рынок", map:"Tuscan", hp:56925, img:"bosses/boss7-market.png", face:"💼", bg:"linear-gradient(135deg,#6b5a00,#141000)", glow:"rgba(255,215,0,.55)"},
-    {name:"Хранитель Бункера", map:"Nuke", hp:75900, img:"bosses/boss8-guardian.png", face:"🛡️", bg:"linear-gradient(135deg,#0d2a5a,#050b18)", glow:"rgba(80,140,255,.55)"},
-    {name:"Мясник", map:"Dust II", hp:94875, img:"bosses/boss9-butcher.png", face:"🔪", bg:"linear-gradient(135deg,#6b0000,#1a0000)", glow:"rgba(255,50,50,.6)"},
-    {name:"Последний Аргумент", map:"Nuke Final", hp:113850, img:"bosses/boss10-final.png", face:"☢️", bg:"linear-gradient(135deg,#1a4a00,#060f00)", glow:"rgba(150,255,0,.55)"},
-  ]
-};
-
-/* ============ FX ENGINE ============ */
-const FX_COLORS = {
-  crit:     ['#FFB300','#FFE066','#FFFFFF','#FFD700'],
-  baf:      ['#A6FF00','#C8FF66','#30D158','#E6FF99'],
-  ult:      ['#FF7A00','#FF2828','#FFB300','#FFFFFF'],
-  stack:    ['#C86BFF','#E0A6FF','#9B4DFF','#FFFFFF'],
-  artifact: ['#FFD700','#FFA500','#FFE066','#FFFFFF']
-};
-const FX_FILTER = { crit:'white', baf:'green', ult:'orange', stack:'purple', artifact:'gold' };
-const FX_DMG_CLASS = { crit:'crit', baf:'baf', ult:'ult', stack:'stack', artifact:'artifact' };
-
-function $(id){ return document.getElementById(id); }
-
-function spawnParticles(type, count){
-  const layer = $('particles');
-  if(!layer) return;
-  const rect = $('boss-art').getBoundingClientRect();
-  const hostRect = $('w').getBoundingClientRect();
-  const cx = rect.left - hostRect.left + rect.width/2;
-  const cy = rect.top - hostRect.top + rect.height/2;
-  const colors = FX_COLORS[type] || ['#fff'];
-  const n = count || (type === 'ult' ? 26 : type === 'crit' ? 22 : 16);
-  for(let i=0;i<n;i++){
-    const p = document.createElement('div');
-    const isRect = Math.random() < 0.4;
-    p.className = 'particle ' + (isRect ? 'rect' : 'spark');
-    const angle = Math.random() * Math.PI * 2;
-    const dist = 40 + Math.random() * (type === 'ult' ? 110 : 80);
-    p.style.left = cx + 'px';
-    p.style.top = cy + 'px';
-    p.style.background = colors[Math.floor(Math.random()*colors.length)];
-    p.style.setProperty('--dx', Math.cos(angle)*dist + 'px');
-    p.style.setProperty('--dy', Math.sin(angle)*dist + 'px');
-    const dur = 0.5 + Math.random()*0.5;
-    p.style.animation = `particleBurst ${dur}s ease-out forwards`;
-    layer.appendChild(p);
-    setTimeout(()=>{ try{p.remove();}catch(e){} }, dur*1000 + 60);
-  }
-}
-
-function spawnWave(type){
-  const fx = $('fx');
-  if(!fx) return;
-  const w = document.createElement('div');
-  w.className = 'fx-wave ' + (FX_FILTER[type] || '');
-  fx.appendChild(w);
-  requestAnimationFrame(()=>w.classList.add('play'));
-  setTimeout(()=>{ try{w.remove();}catch(e){} }, 700);
-}
-
-function spawnFlash(type){
-  const fx = $('fx');
-  if(!fx) return;
-  const f = document.createElement('div');
-  f.className = 'fx-flash ' + (FX_FILTER[type] || 'white');
-  fx.appendChild(f);
-  setTimeout(()=>{ try{f.remove();}catch(e){} }, 600);
-}
-
-function shakeWidget(hard){
-  const w = $('w');
-  if(!w) return;
-  w.classList.remove('fx-shake','fx-shake-hard');
-  void w.offsetWidth;
-  w.classList.add(hard ? 'fx-shake-hard' : 'fx-shake');
-  setTimeout(()=>{ w.classList.remove('fx-shake','fx-shake-hard'); }, hard ? 500 : 400);
-}
-
-function animateBossArt(type){
-  const art = $('boss-art');
-  if(!art) return;
-  art.classList.remove('fx-crit','fx-baf','fx-ult','fx-stack','fx-artifact');
-  void art.offsetWidth;
-  art.classList.add('fx-' + type);
-  setTimeout(()=>{ try{art.classList.remove('fx-' + type);}catch(e){} }, 800);
-}
-
-function styleDmgNumber(type){
-  const d = $('dmg');
-  if(!d) return;
-  d.classList.remove('crit','baf','ult','stack','artifact');
-  const cls = FX_DMG_CLASS[type];
-  if(cls) d.classList.add(cls);
-}
-
-function playHitFx(type, opts){
-  opts = opts || {};
-  if(!type) return;
-  const strong = (type === 'ult' || type === 'crit' || type === 'artifact');
-  spawnFlash(type);
-  spawnWave(type);
-  spawnParticles(type, type === 'ult' ? 28 : type === 'crit' ? 24 : 18);
-  animateBossArt(type);
-  shakeWidget(strong);
-  styleDmgNumber(type);
-  if(opts.crit) {
-    setTimeout(()=>spawnWave('crit'), 120);
-  }
-}
-
-function demoFx(type){ playHitFx(type, {crit: type==='crit'}); }
-window.demoFx = demoFx;
-
-/* ============ BOSS ABILITIES ============ */
-const BOSS_ABILITIES = {
-  joe:       { chance: 0.05, healPct: 0.10 },
-  widow:     { chance: 0.10, freezeSec: 120 },
-  ghost:     { chance: 0.05 },
-  colonel:   { chance: 0.03, shieldSec: 120, reduce: 0.70 },
-  rat:       { chance: 0.05, stealXP: 100, stealIchor: 10 },
-  engineer:  { chance: 0.03, trapSec: 300 },
-  market:    { chance: 0.03 },
-  guardian:  { everyHits: 15, invulnSec: 120, healChance: 0.02 },
-  butcher:   { regenEverySec: 300, regenPct: 0.01 },
-  final:     { blindChance: 0.03, blindSec: 180, blindTargets: 3, clearChance: 0.10, regenEveryHits: 30, regenHP: 5000 }
-};
-
-let bossShieldUntil = 0, bossInvulnUntil = 0, bossHitCounter = 0, lastRegenAt = 0;
-let frozenByBoss = {}, trapData = {}, blindData = {}, blindWarnAt = {}, recentAttackers = [];
-
-function abilityBossIdx(){ return bossIdx % CONFIG.bosses.length; }
-function abilityBossKey(){ return ['joe','widow','ghost','colonel','rat','engineer','market','guardian','butcher','final'][abilityBossIdx()] || 'joe'; }
-function bossShieldActive(){ return bossShieldUntil > Date.now(); }
-function bossInvulnActive(){ return bossInvulnUntil > Date.now(); }
-function frozenByBossLeft(name){ const k = userKey(name); return Math.max(0, Math.ceil(((frozenByBoss[k]||0) - Date.now())/1000)); }
-function trapLeft(name){ const k = userKey(name); return Math.max(0, Math.ceil(((trapData[k]||0) - Date.now())/1000)); }
-function blindLeft(name){ const k = userKey(name); return Math.max(0, Math.ceil(((blindData[k]||0) - Date.now())/1000)); }
-function isTrapOrFrozen(name){ return frozenByBossLeft(name) > 0; }
-function isBlind(name){ return blindLeft(name) > 0; }
-
-function cleanupBossStates(){
-  const t = Date.now();
-  for(const k in frozenByBoss){ if(frozenByBoss[k] <= t) { delete frozenByBoss[k]; delete frozenWarnAt[k]; } }
-  for(const k in trapData){ if(trapData[k] <= t) delete trapData[k]; }
-  for(const k in blindData){ if(blindData[k] <= t) { delete blindData[k]; delete blindWarnAt[k]; } }
-}
-
-function resetBossAbilityState(){
-  bossShieldUntil = 0; bossInvulnUntil = 0; bossHitCounter = 0; lastRegenAt = 0;
-  frozenByBoss = {}; trapData = {}; blindData = {}; blindWarnAt = {}; recentAttackers = [];
-  renderBossPills();
-}
-
-function renderBossPills(){
-  try{
-    const sh = $('buff-boss-shield'), inv = $('buff-boss-invuln');
-    if(sh){ if(bossShieldActive()){ sh.classList.add('on'); $('buff-boss-shield-t').textContent = fmtTime(bossShieldUntil - Date.now()); } else sh.classList.remove('on'); }
-    if(inv){ if(bossInvulnActive()){ inv.classList.add('on'); $('buff-boss-invuln-t').textContent = fmtTime(bossInvulnUntil - Date.now()); } else inv.classList.remove('on'); }
-  }catch(e){}
-}
-
-function trackAttacker(name){
-  const k = String(name||'');
-  recentAttackers = recentAttackers.filter(x => x.toLowerCase() !== k.toLowerCase());
-  recentAttackers.push(k);
-  if(recentAttackers.length > 5) recentAttackers.shift();
-}
-
-function stripBuffsFrom(name){
-  const k = userKey(name);
-  let removed = 0;
-  if(buffs[k]){ removed += Object.keys(buffs[k]).length; delete buffs[k]; }
-  if(stackerData[k]){ removed += 1; delete stackerData[k]; }
-  return removed;
-}
-function stripBuffsFromAll(){
-  let total = 0;
-  for(const k in buffs){ total += Object.keys(buffs[k]).length; delete buffs[k]; }
-  for(const k in stackerData){ total += 1; delete stackerData[k]; }
-  renderBuffPills();
-  return total;
-}
-
-function bossPreHit(user){
-  const key = abilityBossKey();
-  if(key === 'ghost' && Math.random() < BOSS_ABILITIES.ghost.chance) return { dodged: true };
-  return { dodged: false };
-}
-
-function bossPostHit(user, dealt){
-  const key = abilityBossKey();
-  const ab = BOSS_ABILITIES[key];
-  bossHitCounter++;
-
-  if(key === 'joe' && Math.random() < ab.chance){
-    const heal = Math.round(maxHP() * ab.healPct);
-    hp = Math.min(maxHP(), hp + heal);
-    sendChat(`🎯 @${user}, Тихий Джо довольно ухмыльнулся и восстановил ${fmt(heal)} HP!`);
-    render();
-  }
-  if(key === 'widow' && Math.random() < ab.chance){
-    const k = userKey(user);
-    frozenByBoss[k] = Date.now() + ab.freezeSec*1000;
-    sendChat(`🧊 Ледяная Вдова сковала @${user} льдом на ${Math.round(ab.freezeSec/60)} мин! Удары и бафы недоступны.`);
-  }
-  if(key === 'colonel' && Math.random() < ab.chance){
-    bossShieldUntil = Date.now() + ab.shieldSec*1000;
-    sendChat(`🛡️ Полковник врубил защиту на ${Math.round(ab.shieldSec/60)} мин: урон по нему −${Math.round(ab.reduce*100)}%!`);
-    renderBossPills();
-  }
-  if(key === 'rat' && Math.random() < ab.chance){
-    const k = userKey(user);
-    const curXP = (xpData[k] && typeof xpData[k].xp === 'number') ? xpData[k].xp : 0;
-    const takeXP = Math.min(curXP, ab.stealXP);
-    const curIchor = myIchor(user);
-    const takeIchor = Math.min(curIchor, ab.stealIchor);
-    if(takeXP > 0) addXP(k, user, -takeXP);
-    if(takeIchor > 0) addIchor(k, user, -takeIchor);
-    sendChat(`🐀 Крысиный Король обчистил @${user}: −${fmt(takeXP)} XP и −${fmt(takeIchor)} 🩸!`);
-  }
-  if(key === 'engineer' && Math.random() < ab.chance){
-    const k = userKey(user);
-    trapData[k] = Date.now() + ab.trapSec*1000;
-    sendChat(`🛠️ Инженер заковал @${user} в механическую ловушку на ${Math.round(ab.trapSec/60)} мин! Удары, шулер и дуэли недоступны.`);
-  }
-  if(key === 'market' && Math.random() < ab.chance){
-    const removed = stripBuffsFrom(user);
-    if(removed > 0) sendChat(`💼 Чёрный Рынок обнулил все бафы @${user} (${removed} шт.)!`);
-    else sendChat(`💼 Чёрный Рынок попытался снять бафы @${user}, но их не было.`);
-    renderBuffPills();
-  }
-  if(key === 'guardian'){
-    if(bossHitCounter % ab.everyHits === 0 && dealt > 0){
-      bossInvulnUntil = Date.now() + ab.invulnSec*1000;
-      sendChat(`♾️ Хранитель Бункера активировал неуязвимость на ${Math.round(ab.invulnSec/60)} мин! Урон не проходит.`);
-      renderBossPills();
-    }
-    if(Math.random() < ab.healChance && dealt > 0){
-      hp = Math.min(maxHP(), hp + dealt);
-      sendChat(`🛡️ Хранитель Бункера восстановил ${fmt(dealt)} HP (ровно столько, сколько ему нанесли)!`);
-      render();
-    }
-  }
-  if(key === 'final'){
-    if(Math.random() < ab.blindChance){
-      const targets = recentAttackers.slice(-ab.blindTargets);
-      if(targets.length){
-        const until = Date.now() + ab.blindSec*1000;
-        const names = [];
-        for(const t of targets){ blindData[userKey(t)] = until; names.push('@'+t); }
-        sendChat(`💥 Последний Аргумент кинул ослепительную гранату! Ослеплены на ${Math.round(ab.blindSec/60)} мин: ${names.join(', ')}`);
-      }
-    }
-    if(Math.random() < ab.clearChance){
-      const total = stripBuffsFromAll();
-      if(total > 0) sendChat(`☢️ Последний Аргумент очистил ВСЕ бафы у всех участников (${total} шт.)!`);
-      else sendChat(`☢️ Последний Аргумент попытался очистить бафы, но ни у кого их не было.`);
-    }
-    if(bossHitCounter % ab.regenEveryHits === 0){
-      hp = Math.min(maxHP(), hp + ab.regenHP);
-      sendChat(`♻️ Последний Аргумент регенерировал ${fmt(ab.regenHP)} HP!`);
-      render();
-    }
-  }
-}
-
-function tickBossRegen(){
-  const key = abilityBossKey();
-  if(key !== 'butcher') return;
-  const ab = BOSS_ABILITIES.butcher;
-  const now = Date.now();
-  if(!lastRegenAt) lastRegenAt = now;
-  if(now - lastRegenAt >= ab.regenEverySec * 1000){
-    lastRegenAt = now;
-    if(hp > 0 && hp < maxHP()){
-      const heal = Math.round(maxHP() * ab.regenPct);
-      hp = Math.min(maxHP(), hp + heal);
-      sendChat(`🔪 Мясник регенерировал ${fmt(heal)} HP (1% от максимума).`);
-      render(); save();
-    }
-  }
-}
-
-function onBossKilled(){ resetBossAbilityState(); }
-
-/* ============ STATE ============ */
-let hp = CONFIG.bosses[0].hp, level = 1, bossIdx = 0, cooldowns = {}, damageTable = {};
-const BOMB_HISTORY_KEY = 'chatboss-bomb-history-v1';
-let bombHistory = [], activeBomb = null, bombLastAt = 0, bombLastWinAt = 0, bombGuessAt = {};
-
-function loadBombHistory(){
-  try{ const arr = JSON.parse(localStorage.getItem(BOMB_HISTORY_KEY) || '[]'); if(Array.isArray(arr)) bombHistory = arr; }catch(e){ bombHistory = []; }
-}
-function saveBombHistory(){
-  if(bombHistory.length > CONFIG.bomb.historyLimit) bombHistory = bombHistory.slice(-CONFIG.bomb.historyLimit);
-  try{ localStorage.setItem(BOMB_HISTORY_KEY, JSON.stringify(bombHistory)); }catch(e){}
-}
-loadBombHistory();
-
-// Алфавит без J и G (они часто выпадали) — все буквы равновероятны
-const BOMB_ALPHABET = 'ABCDEFHKLMNPQRSTUVWXYZ';
-function genBombCode(){
-  const len = CONFIG.bomb.codeLength || 6;
-  for(let attempt = 0; attempt < 120; attempt++){
-    let code = '';
-    for(let i = 0; i < len; i++) code += BOMB_ALPHABET[Math.floor(Math.random() * BOMB_ALPHABET.length)];
-    if(!bombHistory.includes(code)) return code;
-  }
-  let code = '';
-  for(let i = 0; i < len; i++) code += BOMB_ALPHABET[Math.floor(Math.random()*BOMB_ALPHABET.length)];
-  return code;
-}
-
-function spawnBomb(){
-  if(hp <= 0 || activeBomb) return;
-  if(Date.now() - bombLastWinAt < (CONFIG.bomb.pauseAfterWinSec||180)*1000) return;
-  const code = genBombCode();
-  bombHistory.push(code); saveBombHistory();
-  const positions = [];
-  while(positions.length < (CONFIG.bomb.starsCount||1)){
-    const p = Math.floor(Math.random() * code.length);
-    if(!positions.includes(p)) positions.push(p);
-  }
-  positions.sort((a,b)=>a-b);
-  const hiddenLetters = positions.map(p => code[p]);
-  let displayed = '';
-  for(let i = 0; i < code.length; i++) displayed += positions.includes(i) ? '*' : code[i];
-  activeBomb = { code, hiddenLetters, positions, displayed, expiresAt: Date.now() + (CONFIG.bomb.windowSec||240)*1000, answered: false };
-  bombLastAt = Date.now(); bombGuessAt = {};
-  sendChat(`💣 РАЗМИНИРОВАНИЕ! Код: ${displayed} — угадай ОДНУ букву под * и напиши её в чат! Первый правильный ответ получает ${fmt(CONFIG.bomb.rewardIchor)} 🩸 + ${fmt(CONFIG.bomb.rewardXP)} XP! Время: ${Math.round((CONFIG.bomb.windowSec||240)/60)} мин. Одна попытка раз в 7 сек.`);
-  dbgLog('Бомба:', displayed, 'скрытая=', hiddenLetters.join(''), 'позиции=', positions);
-}
-
-function checkBombGuess(user, text){
-  if(!activeBomb || activeBomb.answered) return false;
-  if(Date.now() > activeBomb.expiresAt){ activeBomb = null; return false; }
-  const t = String(text||'').trim();
-  if(t.startsWith('!')) return false;
-  const match = t.match(/^(?:@\S+\s+)?([a-zA-Z])$/);
-  if(!match) return false;
-  const guess = match[1].toUpperCase();
-  const k = userKey(user);
-  const now = Date.now();
-  const cdMs = (CONFIG.bomb.guessCooldownSec || 7) * 1000;
-  const last = bombGuessAt[k] || 0;
-  if(now - last < cdMs) return false;
-  bombGuessAt[k] = now;
-  const correct = activeBomb.hiddenLetters[0];
-  if(guess !== correct){ sendChat(`❌ @${user}, неверно. Следующая попытка через 7 сек.`); return false; }
-  activeBomb.answered = true;
-  bombLastWinAt = Date.now();
-  const rewardIchor = CONFIG.bomb.rewardIchor || 300;
-  const rewardXP = CONFIG.bomb.rewardXP || 200;
-  addIchor(userKey(user), user, rewardIchor);
-  addXP(userKey(user), user, rewardXP);
-  sendChat(`🎉 @${user} РАЗМИНИРОВАЛ БОМБУ! Код был ${activeBomb.code}, скрытая буква — ${correct}. Приз: ${fmt(rewardIchor)} 🩸 + ${fmt(rewardXP)} XP!`);
-  dbgLog('Бомба разгадана:', user, 'код=', activeBomb.code);
-  activeBomb = null;
-  return true;
-}
-
-setInterval(()=>{
-  if(!activeBomb && Date.now() - bombLastAt >= (CONFIG.bomb.intervalSec||900)*1000) spawnBomb();
-  if(activeBomb && Date.now() > activeBomb.expiresAt){
-    dbgLog('Бомба истекла:', activeBomb.displayed);
-    sendChat(`⏰ Бомба ${activeBomb.displayed} не разминирована — время вышло. Следующая через 15 минут.`);
-    activeBomb = null;
-  }
-}, 15000);
-
-let hitTimes = {};
-const PARTICIPANT_WINDOW_MS = 4 * 60 * 60 * 1000;
-let winTimer = null, lastFight = null;
-const fmt = n => Math.max(0,Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-function maxHP(){ return CONFIG.bosses[bossIdx % CONFIG.bosses.length].hp; }
-
-/* ==== MSG COUNTER ==== */
-const MSG_KEY = 'chatboss-msgcount-v1';
-const MSG_GAP_MS = 6 * 60 * 60 * 1000;
-let msgCount = 0, msgLastAt = 0;
-function loadMsgCounter(){
-  try{ const s = JSON.parse(localStorage.getItem(MSG_KEY) || 'null'); if(s && typeof s.count === 'number'){ msgCount = s.count; msgLastAt = typeof s.lastAt === 'number' ? s.lastAt : 0; } }catch(e){ msgCount = 0; msgLastAt = 0; }
-  if(msgLastAt && (Date.now() - msgLastAt) > MSG_GAP_MS){ msgCount = 0; msgLastAt = 0; try{ localStorage.setItem(MSG_KEY, JSON.stringify({count: msgCount, lastAt: msgLastAt})); }catch(e){} }
-  renderMsgCounter();
-}
-function saveMsgCounter(){ try{ localStorage.setItem(MSG_KEY, JSON.stringify({count: msgCount, lastAt: msgLastAt})); }catch(e){} }
-function renderMsgCounter(){ const el = document.getElementById('msg-count'); if(el) el.textContent = String(msgCount); }
-function bumpMsgCounter(nick){
-  const now = Date.now();
-  if(msgLastAt && (now - msgLastAt) > MSG_GAP_MS){ msgCount = 0; dbgLog('Счётчик сообщений: автосброс (простой >6ч)'); }
-  msgLastAt = now; msgCount++; renderMsgCounter(); saveMsgCounter();
-  if(nick) checkAchievements(nick, nick);
-}
-function resetMsgCounter(reason){
-  msgCount = 0; msgLastAt = 0; renderMsgCounter(); saveMsgCounter();
-  dbgLog('Счётчик сообщений сброшен:', reason || 'вручную');
-}
-
-/* ==== XP / ICHOR / STATS ==== */
-const XP_KEY='chatboss-xp-v1', SEASON_KEY='chatboss-season-v1';
-let xpData={}, season='';
-function curSeason(){ return new Date().toISOString().slice(0,7); }
-function loadXP(){
-  season = curSeason();
-  try{
-    const s = localStorage.getItem(SEASON_KEY);
-    if(!s) localStorage.setItem(SEASON_KEY, season);
-    else if(s !== season) localStorage.setItem(SEASON_KEY, season);
-    xpData = JSON.parse(localStorage.getItem(XP_KEY)||'{}')||{};
-  }catch(e){ xpData={}; }
-  try{ $('season').textContent='сезон '+season; }catch(e){}
-}
-function saveXP(){ try{ localStorage.setItem(XP_KEY, JSON.stringify(xpData)); }catch(e){} }
-
-const ICHOR_KEY='chatboss-ichor-v1';
-let ichorData={};
-function loadIchor(){ try{ ichorData=JSON.parse(localStorage.getItem(ICHOR_KEY)||'{}')||{}; }catch(e){ ichorData={}; } }
-function saveIchor(){ try{ localStorage.setItem(ICHOR_KEY, JSON.stringify(ichorData)); }catch(e){} }
-function addIchor(login, nick, amount){
-  if(!login) return 0;
-  const k=String(login).toLowerCase();
-  if(!ichorData[k]) ichorData[k]={nick:String(nick||login), v:0};
-  ichorData[k].v=Math.max(0,(ichorData[k].v||0)+amount); ichorData[k].nick=String(nick||login);
-  saveIchor(); return ichorData[k].v;
-}
-function myIchor(login){ const k=String(login||'').toLowerCase(); const r=ichorData[k]; return r?(r.v||0):0; }
-
-const STATS_KEY = 'chatboss-stats-v1';
-let seasonStats = { hits: {}, damage: {}, duels: {}, gambler: {}, messages: {} };
-function loadStats() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
-    if (saved) seasonStats = { hits: saved.hits||{}, damage: saved.damage||{}, duels: saved.duels||{}, gambler: saved.gambler||{}, messages: saved.messages||{} };
-    else { seasonStats = { hits:{}, damage:{}, duels:{}, gambler:{}, messages:{} }; saveStats(); }
-  } catch (e) { seasonStats = { hits:{}, damage:{}, duels:{}, gambler:{}, messages:{} }; }
-}
-function saveStats() {
-  try { localStorage.setItem(STATS_KEY, JSON.stringify({ season, hits: seasonStats.hits, damage: seasonStats.damage, duels: seasonStats.duels, gambler: seasonStats.gambler, messages: seasonStats.messages })); } catch (e) {}
-}
-function bumpStat(category, login, amount) {
-  if (!login) return;
-  const k = String(login).toLowerCase();
-  if (!seasonStats[category]) seasonStats[category] = {};
-  seasonStats[category][k] = (seasonStats[category][k] || 0) + (amount || 1);
-  saveStats();
-}
-
-/* ==== ACHIEVEMENTS ==== */
-const ACH_KEY = 'chatboss-ach-v1';
-let achData = {};
-function loadAch(){ try{ achData = JSON.parse(localStorage.getItem(ACH_KEY)||'{}')||{}; }catch(e){ achData={}; } }
-function saveAch(){ try{ localStorage.setItem(ACH_KEY, JSON.stringify(achData)); }catch(e){} }
-function achCount(login, cat){ const k = String(login||'').toLowerCase(); const r = achData[k]; return r ? (r[cat] || 0) : 0; }
-function achStatCount(login, cat){ const k = String(login||'').toLowerCase(); return seasonStats[cat] && seasonStats[cat][k] ? seasonStats[cat][k] : 0; }
-function checkAchievements(login, nick){
-  if(!login) return [];
-  const k = String(login).toLowerCase();
-  const cfg = CONFIG.achievements || {};
-  const granted = [];
-  if(!achData[k]) achData[k] = {};
-  for(const cat of Object.keys(cfg)){
-    const rule = cfg[cat];
-    if(!rule || !rule.step) continue;
-    const total = achStatCount(k, cat);
-    const already = achData[k][cat] || 0;
-    const shouldHave = Math.floor(total / rule.step);
-    if(shouldHave > already){
-      const newOnes = shouldHave - already;
-      achData[k][cat] = shouldHave;
-      const xpGain = rule.xp * newOnes;
-      const ichorGain = rule.ichor * newOnes;
-      addXP(k, nick || login, xpGain);
-      addIchor(k, nick || login, ichorGain);
-      granted.push({ cat, count: newOnes, xp: xpGain, ichor: ichorGain, title: rule.title });
-      const stepNow = shouldHave * rule.step;
-      sendChat(`🏆 @${nick || login} достижение: «${rule.title}» (${fmt(stepNow)})! +${fmt(xpGain)} XP +${fmt(ichorGain)} 🩸`);
-    }
-  }
-  if(granted.length) saveAch();
-  return granted;
-}
-function showAchievements(user){
-  const k = String(user).toLowerCase();
-  const cfg = CONFIG.achievements || {};
-  const parts = [];
-  for(const cat of Object.keys(cfg)){
-    const rule = cfg[cat];
-    if(!rule || !rule.step) continue;
-    const total = achStatCount(k, cat);
-    const got = achCount(k, cat);
-    const nextAt = (got + 1) * rule.step;
-    const left = Math.max(0, nextAt - total);
-    const totalGot = got * rule.step;
-    parts.push(`${rule.title}: ${fmt(totalGot)}/${fmt(nextAt)} (ещё ${fmt(left)}) — награда ${rule.xp} XP + ${rule.ichor} 🩸`);
-  }
-  const head = `🏆 Достижения @${user} (награда за каждые N): `;
-  let msg = head + parts.join(' | ');
-  if(msg.length > 480) msg = msg.slice(0, 477) + '…';
-  sendChat(msg);
-}
-
-function showStats(user) {
-  const k = String(user).toLowerCase();
-  const hits = seasonStats.hits[k] || 0;
-  const dmg = seasonStats.damage[k] || 0;
-  const duels = seasonStats.duels[k] || 0;
-  const gambler = seasonStats.gambler[k] || 0;
-  const msgs = seasonStats.messages[k] || 0;
-  const msg = `📊 @${user} • Сезон ${season}: 💥 удар: ${fmt(hits)} • ⚔️ урон: ${fmt(dmg)} • 🎯 дуэль: ${fmt(duels)} • 🎰 шулер: ${fmt(gambler)} • 💬 сообщений: ${fmt(msgs)}`;
-  sendChat(msg.length > 480 ? msg.slice(0, 477) + '…' : msg);
-}
-
-function xpNeed(lvl){ return 100*lvl*(lvl-1)/2; }
-function levelOf(xp){ let l=1; while(xp>=xpNeed(l+1)) l++; return l; }
-function titleOf(l){ if(l>=30) return '🔱 Божество'; if(l>=25) return '🦇 Миф'; if(l>=20) return '👑 Легенда'; if(l>=15) return '🌍 Глобал'; if(l>=10) return '⭐ Лем'; if(l>=7) return '🥇 Голд'; if(l>=4) return '🥈 Сильвер'; if(l>=2) return '🥉 Боец'; return '👶 Новичок'; }
-function perkOf(lvl){ const tb={1:{dmg:1,cd:1,crit:0,shield:0},2:{dmg:1.05,cd:1,crit:0,shield:0},4:{dmg:1.10,cd:0.95,crit:0.01,shield:0},7:{dmg:1.15,cd:0.90,crit:0.02,shield:0},10:{dmg:1.25,cd:0.80,crit:0.03,shield:0.2},15:{dmg:1.35,cd:0.70,crit:0.05,shield:0.4},20:{dmg:1.50,cd:0.60,crit:0.08,shield:0.6},25:{dmg:1.60,cd:0.50,crit:0.10,shield:0.7},30:{dmg:1.70,cd:0.40,crit:0.15,shield:0.8}}; const ks=Object.keys(tb).map(Number).sort((a,b)=>a-b); let b=tb[1]; for(const k of ks){ if(lvl>=k) b=tb[k]; } return b; }
-function myPerk(login){ const k=String(login||'').toLowerCase(); const r=(typeof xpData!=='undefined'?xpData:{})[k]; const l=r?levelOf(r.xp):1; return {lvl:l, title:titleOf(l), perk:perkOf(l)}; }
-function perkText(lvl){ const p=perkOf(lvl); const ps=[]; if(p.dmg>1) ps.push('урон +'+Math.round((p.dmg-1)*100)+'%'); if(p.cd<1) ps.push('кд -'+Math.round((1-p.cd)*100)+'%'); if(p.crit>0) ps.push('крит +'+Math.round(p.crit*100)+'%'); if(p.shield>0) ps.push('щит '+Math.round(p.shield*100)+'%'); return ps.length?ps.join(', '):'без бонусов — качайся!'; }
-function addXP(login, nick, amount){
-  if(!login) return null;
-  const k=String(login).toLowerCase();
-  if(!xpData[k]) xpData[k]={nick:String(nick||login), xp:0, lastMsg:0};
-  const before=levelOf(xpData[k].xp);
-  xpData[k].xp=Math.max(0, xpData[k].xp+amount); xpData[k].nick=String(nick||login);
-  const after=levelOf(xpData[k].xp);
-  saveXP(); renderTop();
-  if(after>before){ showLvlUp(xpData[k].nick, after); return {up:true, lvl:after}; }
-  return {up:false, lvl:after};
-}
-function renderTop(){
-  const arr=Object.entries(xpData).map(([k,v])=>({login:k,nick:v.nick,xp:v.xp,lvl:levelOf(v.xp)})).sort((a,b)=>b.xp-a.xp).slice(0,3);
-  if(!arr.length){ $('xp-top').innerHTML='Пока тихо… напиши в чат!'; return; }
-  const medals=['🥇','🥈','🥉'];
-  $('xp-top').innerHTML=arr.map((x,i)=>`<div class="row"><span>${medals[i]||'•'}</span><b>${escapeHtml(x.nick)}</b><span style="opacity:.7">${titleOf(x.lvl)} • ${x.lvl} lvl</span><span class="pts">${fmt(x.xp)} XP</span></div>`).join('');
-}
-let lvlTimer=null;
-function showLvlUp(nick, lvl){
-  const el=$('lvlup'); el.textContent=`⬆️ ${nick} → ${lvl} lvl • ${titleOf(lvl)}`;
-  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
-  if(lvlTimer){ try{clearTimeout(lvlTimer);}catch(e){} }
-  lvlTimer=setTimeout(()=>{ try{el.classList.remove('show');}catch(e){} lvlTimer=null; }, (CONFIG.lvlupSec||3)*1000);
-  try{ sendChat(`⬆️ @${nick} апнул ${lvl} уровень (${titleOf(lvl)})! Пиши «ранг» (команды — с ! в начале)`); }catch(e){}
-}
-function myRank(login){
-  const k=String(login||'').toLowerCase();
-  const arr=Object.entries(xpData).map(([kk,v])=>({login:kk,nick:v.nick,xp:v.xp})).sort((a,b)=>b.xp-a.xp);
-  const i=arr.findIndex(x=>x.login===k);
-  if(i<0) return null;
-  const lvl=levelOf(arr[i].xp), need=xpNeed(lvl+1)-arr[i].xp;
-  return {pos:i+1, nick:arr[i].nick, xp:arr[i].xp, lvl, need, title:titleOf(lvl), total:arr.length};
-}
-function topList(n){ return Object.entries(xpData).map(([k,v])=>({login:k,nick:v.nick,xp:v.xp,lvl:levelOf(v.xp)})).sort((a,b)=>b.xp-a.xp).slice(0,n||5); }
-
-/* ==== DUELS ==== */
-let duelQueue = [], duelLastAt = 0, duelQueueTimer = null, duelSpamTracker = {};
-function hasHitBoss(login){
-  const k = String(login).toLowerCase();
-  if(isRecentParticipant(k)) return true;
-  const cur = getCurrentList();
-  if(cur.some(x=>x.user.toLowerCase()===k)) return true;
-  try{
-    const lf = lastFight && lastFight.list ? lastFight.list : (JSON.parse(localStorage.getItem('chatboss-lastfight')||'null')||{}).list;
-    if(lf && filterRecent(lf).some(x=>x.user.toLowerCase()===k)) return true;
-  }catch(e){}
-  return false;
-}
-function duelStatus(){
-  const now = Date.now()/1000;
-  const left = Math.max(0, Math.ceil((CONFIG.duelCooldownSec||30) - (now - duelLastAt)));
-  return {left, waiting: duelQueue.slice()};
-}
-function runDuel(a, b){
-  const winner = Math.random()<0.5 ? a : b;
-  const loser = winner===a ? b : a;
-  const loserShield = myPerk(loser).perk.shield || 0;
-  const baseLxp = CONFIG.duelLoserXP || 300;
-  const lxp = Math.round(baseLxp * (1 - loserShield) * rewardMultiplier(loser));
-  const wxp = applyRewardMul(winner, CONFIG.duelWinnerXP||300);
-  addXP(winner.toLowerCase(), winner, wxp);
-  addXP(loser.toLowerCase(), loser, -lxp);
-  addIchor(winner.toLowerCase(), winner, applyRewardMul(winner, CONFIG.ichorDuelWin||20));
-  addIchor(loser.toLowerCase(), loser, -applyRewardMul(loser, CONFIG.ichorDuelLose||10));
-  duelLastAt = Date.now()/1000; duelQueue = [];
-  render(); renderTop(); save();
-  const shieldMsg = loserShield > 0 ? ` (щит поглотил ${Math.round(loserShield*100)}% потерь!)` : '';
-  sendChat(`⚔️ ДУЭЛЬ: @${a} vs @${b} — победил @${winner}! +${wxp} XP +${CONFIG.ichorDuelWin}🩸, @${loser} теряет −${lxp} XP −${CONFIG.ichorDuelLose}🩸.${shieldMsg} Следующая дуэль через 30 сек: пиши «дуэль» (команды — с ! в начале)`);
-  dbgLog(`Дуэль: ${a} vs ${b} → победил ${winner}`);
-  checkAchievements(winner, winner);
-}
-function tryDuel(user){
-  const now = Date.now()/1000;
-  const cd = CONFIG.duelCooldownSec||30;
-  const since = now - duelLastAt;
-  if(since < cd){
-    const left = Math.ceil(cd - since);
-    sendChat(`⏳ @${user}, дуэли на перезарядке — жди ${left} сек. Очередь: ${duelQueue.length?duelQueue.map(x=>'@'+x).join(' + '):'пусто'}`);
-    return;
-  }
-  if(!hasHitBoss(user)){ sendChat(`@${user}, в дуэлях участвуют только бойцы босса — сначала ударь: «удар» (команды — с ! в начале)`); return; }
-  const low = String(user).toLowerCase();
-  if(duelQueue.some(x=>x.toLowerCase()===low)){ dbgLog('Игнорирую спам дуэли от ' + user); return; }
-  const lastTry = duelSpamTracker[low] || 0;
-  if(now - lastTry < 10 && duelQueue.length === 1) { return; }
-  duelSpamTracker[low] = now;
-  duelQueue.push(user);
-  bumpStat('duels', user, 1);
-  if(duelQueue.length===1){
-    sendChat(`⚔️ @${user} вызвал на дуэль! Кто второй? Пиши «дуэль» (команды — с ! в начале, только для бойцов босса)`);
-    if(duelQueueTimer){ try{clearTimeout(duelQueueTimer);}catch(e){} }
-    duelQueueTimer = setTimeout(()=>{ if(duelQueue.length===1){ sendChat(`⚔️ Вызов @${duelQueue[0]} сгорел — никто не откликнулся.`); duelQueue=[]; } duelQueueTimer=null; }, 120000);
-    return;
-  }
-  if(duelQueueTimer){ try{clearTimeout(duelQueueTimer);}catch(e){} duelQueueTimer=null; }
-  const pair = duelQueue.slice(0,2);
-  runDuel(pair[0], pair[1]);
-}
-
-/* ==== BUFFS ==== */
-let buffs = {}, shopCooldownAt = {}, stackerData = {}, frozenData = {}, frozenWarnAt = {};
-function nowMs(){ return Date.now(); }
-function userKey(name){ return String(name||'').toLowerCase(); }
-function getBuff(name){ return buffs[userKey(name)] || {}; }
-function setBuff(name, key, until){ const k = userKey(name); if(!buffs[k]) buffs[k] = {}; buffs[k][key] = until; }
-function shopCdLeft(name){ const k = userKey(name); const last = shopCooldownAt[k] || 0; return Math.max(0, Math.ceil((CONFIG.shop.buyCooldownSec*1000 - (nowMs() - last))/1000)); }
-function setShopCd(name){ shopCooldownAt[userKey(name)] = nowMs(); }
-function buffActive(name, key){ const b = getBuff(name)[key]; return !!b && b > nowMs(); }
-
-function stackerGet(name){
-  const k = userKey(name); const s = stackerData[k];
-  if(!s) return {n:0, until:0};
-  if(s.until <= nowMs()){ delete stackerData[k]; return {n:0, until:0}; }
-  return s;
-}
-function stackerStacks(name){ return stackerGet(name).n; }
-function stackerActive(name){ return stackerGet(name).n > 0; }
-function tryBuyStacker(user){
-  const cfg = CONFIG.shop.stacker;
-  const cur = stackerGet(user);
-  if(cur.n >= cfg.maxStacks){ sendChat(`💠 @${user}, у тебя уже максимум стаков (${cfg.maxStacks}/${cfg.maxStacks}). Жди окончания (${fmtTime(cur.until - nowMs())}).`); return; }
-  if(myIchor(user) < cfg.cost){ sendChat(`@${user}, недостаточно 🩸 для СТАКА. Нужно ${cfg.cost} Ихор, у тебя ${fmt(myIchor(user))}.`); return; }
-  addIchor(userKey(user), user, -cfg.cost);
-  const newN = cur.n + 1;
-  stackerData[userKey(user)] = { n: newN, until: nowMs() + cfg.durSec*1000 };
-  sendChat(`💠 @${user} застакал бафф: ${newN}/${cfg.maxStacks} (+${newN*2}% урон, −${newN*2}% кд, +${newN*2}% XP и 🩸) на 30 мин. Остаток: ${fmt(myIchor(user))} 🩸`);
-  renderBuffPills();
-}
-function stackerDmgMul(name){ const n = stackerStacks(name); return 1 + n * CONFIG.shop.stacker.dmgPct; }
-function stackerCdMul(name){ const n = stackerStacks(name); return 1 - n * CONFIG.shop.stacker.cdPct; }
-function stackerRewardMul(name){ const n = stackerStacks(name); return 1 + n * CONFIG.shop.stacker.rewardPct; }
-
-function frozenLeft(name){ const k = userKey(name); const t = frozenData[k] || 0; return Math.max(0, Math.ceil((t - nowMs())/1000)); }
-function isFrozen(name){ return frozenLeft(name) > 0; }
-function isFreezeImmune(name){
-  const low = String(name||'').toLowerCase();
-  const mainAdmin = String(CONFIG.mainAdmin||'').toLowerCase();
-  const broadcaster = String(CONFIG.broadcasterLogin||'').toLowerCase();
-  return (low && (low === mainAdmin || low === broadcaster));
-}
-function tryFreeze(user, targetRaw){
-  const cfg = CONFIG.shop.freeze;
-  if(!targetRaw){ sendChat(`@${user}, укажи цель: !заморозка @ник`); return; }
-  const target = String(targetRaw).replace(/^@/,'').trim();
-  if(!target){ sendChat(`@${user}, укажи цель: !заморозка @ник`); return; }
-  if(userKey(target) === userKey(user)){ sendChat(`@${user}, себя морозить нельзя 🙂`); return; }
-  if(isFreezeImmune(target)){ sendChat(`@${user}, на @${target} заморозка не действует — это главный админ/стример 🙂`); return; }
-  if(isFrozen(target)){ sendChat(`🧊 @${target} уже заморожен — осталось ${fmtTime(frozenLeft(target)*1000)}.`); return; }
-  if(myIchor(user) < cfg.cost){ sendChat(`@${user}, недостаточно 🩸 для ЗАМОРОЗКИ. Нужно ${cfg.cost} Ихор, у тебя ${fmt(myIchor(user))}.`); return; }
-  addIchor(userKey(user), user, -cfg.cost);
-  frozenData[userKey(target)] = nowMs() + cfg.durSec*1000;
-  sendChat(`🧊 @${user} заморозил @${target} на 3 минуты! Замороженный не может бить босса и использовать команды. Остаток 🩸: ${fmt(myIchor(user))}`);
-  renderBuffPills();
-}
-
-function dmgMultiplier(name){
-  let m = 1;
-  if(buffActive(name,'baf')) m *= CONFIG.shop.baf.dmgMul;
-  if(buffActive(name,'ult')) m *= CONFIG.shop.ult.dmgMul;
-  m *= stackerDmgMul(name);
-  return m;
-}
-function rewardMultiplier(name){
-  let m = 1;
-  if(buffActive(name,'baf')) m *= CONFIG.shop.baf.rewardMul;
-  if(buffActive(name,'ult')) m *= CONFIG.shop.ult.rewardMul;
-  m *= stackerRewardMul(name);
-  return m;
-}
-function applyRewardMul(name, amount){ if(!name) return amount; return Math.round(amount * rewardMultiplier(name)); }
-function cooldownMultiplier(name){
-  let m = 1;
-  if(buffActive(name,'baf')) m *= CONFIG.shop.baf.cdMul;
-  m *= stackerCdMul(name);
-  return m;
-}
-function cleanupBuffs(){
-  const t = nowMs();
-  for(const k in buffs){
-    const b = buffs[k]; if(!b) continue;
-    for(const key of ['baf','ult','artifact']) if(b[key] && b[key] <= t) delete b[key];
-    if(Object.keys(b).length === 0) delete buffs[k];
-  }
-  for(const k in stackerData){ if(stackerData[k].until <= t) delete stackerData[k]; }
-  for(const k in frozenData){ if(frozenData[k] <= t) { delete frozenData[k]; delete frozenWarnAt[k]; } }
-}
-function renderBuffPills(){
-  try{
-    const bafEl = $('buff-baf'), ultEl = $('buff-ult'), healEl = $('buff-heal'), artEl = $('buff-artifact');
-    const stEl = $('buff-stacker'), frEl = $('buff-frozen');
-    let maxBaf = 0, maxUlt = 0, maxArt = 0, maxSt = 0, maxStN = 0, maxFr = 0;
-    for(const k in buffs){
-      const b = buffs[k]; if(!b) continue;
-      if(b.baf && b.baf > nowMs()) maxBaf = Math.max(maxBaf, b.baf - nowMs());
-      if(b.ult && b.ult > nowMs()) maxUlt = Math.max(maxUlt, b.ult - nowMs());
-      if(b.artifact && b.artifact > nowMs()) maxArt = Math.max(maxArt, b.artifact - nowMs());
-    }
-    for(const k in stackerData){ const s = stackerData[k]; if(s.until > nowMs()){ maxSt = Math.max(maxSt, s.until - nowMs()); maxStN = Math.max(maxStN, s.n); } }
-    for(const k in frozenData){ if(frozenData[k] > nowMs()) maxFr = Math.max(maxFr, frozenData[k] - nowMs()); }
-    if(bafEl){ if(maxBaf > 0){ bafEl.classList.add('on'); $('buff-baf-t').textContent = fmtTime(maxBaf); } else bafEl.classList.remove('on'); }
-    if(ultEl){ if(maxUlt > 0){ ultEl.classList.add('on'); $('buff-ult-t').textContent = fmtTime(maxUlt); } else ultEl.classList.remove('on'); }
-    if(artEl){ if(maxArt > 0){ artEl.classList.add('on'); $('buff-artifact-t').textContent = fmtTime(maxArt); } else artEl.classList.remove('on'); }
-    if(stEl){ if(maxSt > 0){ stEl.classList.add('on'); $('buff-stacker-n').textContent = '×'+maxStN; $('buff-stacker-t').textContent = fmtTime(maxSt); } else stEl.classList.remove('on'); }
-    if(frEl){ if(maxFr > 0){ frEl.classList.add('on'); $('buff-frozen-t').textContent = fmtTime(maxFr); } else frEl.classList.remove('on'); }
-    if(healEl){ const healLeft = Math.max(0, (CONFIG.heal.cooldownSec||300) - (Date.now()/1000 - (healLastAt||0))); if(healLeft > 0){ healEl.classList.add('on'); $('buff-heal-t').textContent = fmtTime(healLeft*1000); } else healEl.classList.remove('on'); }
-  }catch(e){}
-}
-function fmtTime(ms){
-  const s = Math.ceil(ms/1000);
-  const m = Math.floor(s/60);
-  const ss = s % 60;
-  return m + ':' + String(ss).padStart(2,'0');
-}
-function tryBuyBaf(user){
-  const cdLeft = shopCdLeft(user);
-  if(cdLeft > 0){ sendChat(`⏳ @${user}, активация бафов на перезарядке — ${Math.floor(cdLeft/60)} мин ${cdLeft%60} сек.`); return; }
-  const cost = CONFIG.shop.baf.cost;
-  if(myIchor(user) < cost){ sendChat(`@${user}, недостаточно 🩸 для БАФА. Нужно ${cost} Ихор, у тебя ${fmt(myIchor(user))}. Бей босса и участвуй в дуэлях!`); return; }
-  addIchor(userKey(user), user, -cost);
-  const until = nowMs() + CONFIG.shop.baf.durSec*1000;
-  setBuff(user, 'baf', until); setShopCd(user);
-  sendChat(`⚡ @${user} купил БАФ за ${cost} 🩸: +20% урон, −20% кд, +20% награды на 7.5 мин. Остаток: ${fmt(myIchor(user))} 🩸. Сколько осталось — команда «мойбаф» (с ! в начале)`);
-  renderBuffPills();
-}
-function tryBuyUlt(user){
-  const cdLeft = shopCdLeft(user);
-  if(cdLeft > 0){ sendChat(`⏳ @${user}, активация бафов на перезарядке — ${Math.floor(cdLeft/60)} мин ${cdLeft%60} сек.`); return; }
-  const cost = CONFIG.shop.ult.cost;
-  if(myIchor(user) < cost){ sendChat(`@${user}, недостаточно 🩸 для УЛЬТЫ. Нужно ${cost} Ихор, у тебя ${fmt(myIchor(user))}.`); return; }
-  addIchor(userKey(user), user, -cost);
-  const until = nowMs() + CONFIG.shop.ult.durSec*1000;
-  setBuff(user, 'ult', until); setShopCd(user);
-  sendChat(`💥 @${user} врубил УЛЬТУ за ${cost} 🩸: урон ×2 и награды ×2 на 7.5 мин. Остаток: ${fmt(myIchor(user))} 🩸. Сколько осталось — команда «мойбаф» (с ! в начале)`);
-  renderBuffPills();
-}
-function tryBuyArtifact(user){
-  const cdLeft = shopCdLeft(user);
-  if(cdLeft > 0){ sendChat(`⏳ @${user}, активация бафов на перезарядке — ${Math.floor(cdLeft/60)} мин ${cdLeft%60} сек.`); return; }
-  const cost = CONFIG.shop.artifact.cost;
-  if(hp <= 0){ sendChat(`@${user}, босс уже повержен — артефакт не нужен.`); return; }
-  if(myIchor(user) < cost){ sendChat(`@${user}, недостаточно 🩸 для АРТЕФАКТА. Нужно ${cost} Ихор, у тебя ${fmt(myIchor(user))}.`); return; }
-  addIchor(userKey(user), user, -cost);
-  const dmg = Math.round(maxHP() * CONFIG.shop.artifact.pctHp);
-  const xpGain = applyRewardMul(user, CONFIG.shop.artifact.xpBonus || 300);
-  addXP(userKey(user), user, xpGain);
-  const until = nowMs() + (CONFIG.shop.artifact.durSec || 450)*1000;
-  setBuff(user, 'artifact', until); setShopCd(user);
-  sendChat(`🏺 @${user} разбил АРТЕФАКТ за ${cost} 🩸: −${fmt(dmg)} HP (5% макс HP), +${fmt(xpGain)} XP и бафф +${CONFIG.shop.artifact.ichorBonus}🩸 за удар на 7.5 мин! Остаток: ${fmt(myIchor(user))} 🩸`);
-  hit(user, dmg, { artifact: true });
-  renderBuffPills();
-}
-function showShop(user){
-  const st = stackerGet(user);
-  const msg = `Команды пиши с ! в начале. МАГАЗИН за 🩸 (у тебя ${fmt(myIchor(user))}): стак — 50 🩸 (+2% урон/кд/XP/🩸 за стак, до 5, 30 мин, сейчас ${st.n}/${CONFIG.shop.stacker.maxStacks}) | баф — 100 🩸 (+20% урон, −20% кд, +20% награды, 7.5 мин) | заморозка @ник — 150 🩸 (3 мин без боя и команд) | артефакт — 200 🩸 (удар 5% макс HP, +300 XP, +5🩸 за удар) | ульта — 500 🩸 (урон ×2 и награды ×2, 7.5 мин) | хил — бесплатно (+3% HP боссу, кд 5 мин) | шулер — 500 XP + 50 🩸 (шанс 25%, ×2, кд 2 мин)`;
-  sendChat(msg.length > 480 ? msg.slice(0,477)+'…' : msg);
-}
-
-let healLastAt = 0;
-function tryHeal(user){
-  const now = Date.now()/1000;
-  const cd = CONFIG.heal.cooldownSec || 300;
-  const since = now - healLastAt;
-  if(since < cd){
-    const left = Math.ceil(cd - since);
-    sendChat(`⏳ @${user}, хил босса на перезарядке — ${Math.floor(left/60)} мин ${left%60} сек.`);
-    return;
-  }
-  if(hp <= 0){ sendChat(`@${user}, босс уже повержен — лечить нечего.`); return; }
-  const healAmount = Math.round(maxHP() * (CONFIG.heal.pct || 0.03));
-  const before = hp;
-  hp = Math.min(maxHP(), hp + healAmount);
-  const realHeal = hp - before;
-  healLastAt = now;
-  sendChat(`❤️ @${user} восстановил боссу ${fmt(realHeal)} HP (${Math.round((CONFIG.heal.pct||0.03)*100)}% от максимума). Теперь ${fmt(hp)}/${fmt(maxHP())}. Следующий хил через 5 мин.`);
-  render(); save(); renderBuffPills();
-}
-
-/* ==== GAMBLER ==== */
-const GAMBLER_CD_KEY = 'chatboss-gambler-lastat-v1';
-let gamblerLastAt = {}, gamblerProcessing = {};
-function loadGamblerState(){ try{ const c = JSON.parse(localStorage.getItem(GAMBLER_CD_KEY) || '{}'); if(c && typeof c === 'object') gamblerLastAt = c; }catch(e){ gamblerLastAt = {}; } }
-function saveGamblerCd(){ try{ localStorage.setItem(GAMBLER_CD_KEY, JSON.stringify(gamblerLastAt)); }catch(e){} }
-loadGamblerState();
-
-function secureRandom(){
-  try{ if(window.crypto && window.crypto.getRandomValues){ const arr = new Uint32Array(1); window.crypto.getRandomValues(arr); return arr[0] / 4294967296; } }catch(e){}
-  return (Math.random() + (Date.now() % 1000) / 1000) % 1;
-}
-
-function tryGambler(user){
-  dbgLog('Шулер запущен для: ' + user);
-  try {
-    const cfg = CONFIG.gambler || { xpCost:500, ichorCost:50, winChance:0.25, multiplier:2, cooldownSec:120, noTwoWinsInRow:false };
-    const key = userKey(user);
-    const nowSec = Date.now()/1000;
-
-    if(gamblerProcessing[key]){ dbgLog('Шулер: дубль события для ' + user + ' — игнор'); return; }
-    gamblerProcessing[key] = true;
-    setTimeout(()=>{ delete gamblerProcessing[key]; }, 2000);
-
-    const last = gamblerLastAt[key] || 0;
-    if(nowSec - last < (cfg.cooldownSec || 120)){
-      const left = Math.ceil((cfg.cooldownSec || 120) - (nowSec - last));
-      const mm = Math.floor(left/60), ss = left%60;
-      const leftText = mm > 0 ? `${mm} мин ${ss} сек` : `${ss} сек`;
-      sendChat(`⏳ @${user}, шулер на перезарядке — жди ${leftText}.`);
-      return;
-    }
-
-    const rm = rewardMultiplier(user);
-    const stakeXP = Math.round((cfg.xpCost || 500) * rm);
-    const stakeIchor = Math.round((cfg.ichorCost || 50) * rm);
-    const mult = cfg.multiplier || 2;
-
-    const curXP = (xpData[key] && typeof xpData[key].xp === 'number') ? xpData[key].xp : 0;
-    const curIchor = myIchor(user) || 0;
-    if(curXP < stakeXP || curIchor < stakeIchor){
-      const needXP = Math.max(0, stakeXP - curXP);
-      const needIchor = Math.max(0, stakeIchor - curIchor);
-      const why = [];
-      if(needXP > 0) why.push(fmt(needXP) + ' XP');
-      if(needIchor > 0) why.push(fmt(needIchor) + ' 🩸');
-      sendChat(`🎰 @${user}, не хватает: ${why.join(' и ')}. Ставка (с бафами ×${rm.toFixed(2)}): ${fmt(stakeXP)} XP + ${fmt(stakeIchor)} 🩸.`);
-      return;
-    }
-
-    gamblerLastAt[key] = nowSec;
-    saveGamblerCd();
-    bumpStat('gambler', user, 1);
-    addXP(key, user, -stakeXP);
-    addIchor(key, user, -stakeIchor);
-
-    const roll = secureRandom();
-    const win = roll < (cfg.winChance || 0.25);
-    dbgLog(`🎰 Шулер ${user}: roll=${roll.toFixed(4)} < ${cfg.winChance} → ${win ? 'WIN' : 'LOSE'} • rm=${rm.toFixed(2)} • ставка ${stakeXP}XP/${stakeIchor}🩸`);
-
-    if(win){
-      const gainXP = Math.round(stakeXP * mult);
-      const gainIchor = Math.round(stakeIchor * mult);
-      addXP(key, user, gainXP);
-      addIchor(key, user, gainIchor);
-      sendChat(`🎰🎉 @${user} ВЫИГРАЛ! Ставка ×${mult}: +${fmt(gainXP)} XP и +${fmt(gainIchor)} 🩸. Баланс: ${fmt((xpData[key]&&xpData[key].xp)||0)} XP, ${fmt(myIchor(user))} 🩸`);
-    } else {
-      sendChat(`🎰💀 @${user} ПРОИГРАЛ. Сгорело ${fmt(stakeXP)} XP и ${fmt(stakeIchor)} 🩸. Остаток: ${fmt((xpData[key]&&xpData[key].xp)||0)} XP, ${fmt(myIchor(user))} 🩸.`);
-    }
-    render(); renderTop(); save();
-    checkAchievements(user, user);
-  } catch(e) {
-    sendChat(`@${user}, ОШИБКА в шулере: ${e.message}`);
-    dbgLog('Ошибка шулера:', e);
-  }
-}
-
-function showRewards(user){
-  sendChat(`🏆 НАГРАДЫ СЕЗОНА: ТОП-3 убийц босса попадут на виджет на ВЕСЬ следующий сезон! 🥇 1 место: скин за 300р или модерка 3 недели | 🥈 2 место: скин 200р или модерка 2 недели | 🥉 3 место: скин 100р или модерка 1 неделя. Пиши !топ чтобы узнать кто лидирует!`);
-}
-
-function render(){
-  const b = CONFIG.bosses[bossIdx % CONFIG.bosses.length];
-  const w=$('w');
-  w.style.setProperty('--boss-bg', b.bg); w.style.setProperty('--boss-glow', b.glow);
-  try{ const fi=$('face-img'); if(b.img){ fi.src=b.img; fi.style.display='block'; $('face').style.display='none'; } else { fi.style.display='none'; $('face').style.display='block'; $('face').textContent=b.face; } }catch(e){ try{$('face').textContent=b.face;}catch(_){}}
-  $('name').textContent = b.name;
-  $('boss-map').textContent = '📍 '+b.map;
-  $('lvl').textContent = `${b.map} • ${bossIdx+1}/10`;
-  $('hp').textContent = fmt(hp); $('max').textContent = fmt(maxHP());
-  const p = Math.max(0,hp)/maxHP()*100;
-  const fill=$('hp-fill'); fill.style.width = p+'%';
-  fill.className=''; if(p<25) fill.id='hp-fill', fill.classList.add('low'); else if(p<60) fill.classList.add('mid');
-  fill.id='hp-fill';
-  w.classList.toggle('rage', p<25 && hp>0);
-  $('pct').textContent = Math.round(p)+'%';
-  let top = Object.entries(damageTable).sort((a,b)=>b[1]-a[1])[0];
-  $('top').textContent = top ? `👑 ${top[0]} — ${fmt(top[1])}` : '👑 Бей первым!';
-  renderBuffPills();
-  renderBossPills();
-}
-
-/* ==== HIT / FX HOOK ==== */
-function hit(user, base, opts){
-  if(hp<=0) return;
-  const isArtifact = !!(opts && opts.artifact);
-
-  const pre = bossPreHit(user);
-  if(pre.dodged){
-    $('last-hit').innerHTML = `<b>${escapeHtml(user)}</b> промахнулся — 👻 Призрак уклонился!`;
-    const d = $('dmg'); d.textContent = 'MISS 👻'; d.classList.remove('crit','baf','ult','stack','artifact');
-    d.classList.remove('show'); void d.offsetWidth; d.classList.add('show');
-    sendChat(`👻 @${user}, Призрак уклонился от твоего удара! Урон не прошёл.`);
-    render(); save();
-    return;
-  }
-
-  if(bossInvulnActive()){
-    $('last-hit').innerHTML = `<b>${escapeHtml(user)}</b> −0 — босс неуязвим!`;
-    const d = $('dmg'); d.textContent = '0 🛡️'; d.classList.remove('crit','baf','ult','stack','artifact');
-    d.classList.remove('show'); void d.offsetWidth; d.classList.add('show');
-    sendChat(`🛡️ @${user}, Хранитель Бункера неуязвим — урон не проходит!`);
-    return;
-  }
-
-  const _perk = myPerk(user);
-  let dmg = base || (Math.floor(Math.random()*(CONFIG.maxDmg-CONFIG.minDmg))+CONFIG.minDmg);
-  if(!isArtifact) dmg = Math.round(dmg * (_perk.perk.dmg||1));
-  let crit=false;
-  if(!isArtifact && Math.random() < ((CONFIG.critChance||0)+(_perk.perk.crit||0))){ dmg*=3; crit=true; }
-  dmg = Math.round(dmg * dmgMultiplier(user));
-  const p = hp/maxHP()*100;
-  if(p<25) dmg=Math.round(dmg*0.8);
-
-  if(bossShieldActive()){
-    dmg = Math.round(dmg * (1 - BOSS_ABILITIES.colonel.reduce));
-  }
-
-  hp -= dmg; damageTable[user]=(damageTable[user]||0)+dmg;
-  bumpStat('damage', user, dmg);
-  hitTimes[String(user).toLowerCase()] = Date.now();
-
-  const activeBuffs = {
-    ult: buffActive(user, 'ult'),
-    baf: buffActive(user, 'baf'),
-    stack: stackerStacks(user) > 0,
-    artifact: buffActive(user, 'artifact')
-  };
-  let fxType = null;
-  if(isArtifact) fxType = 'artifact';
-  else if(crit) fxType = 'crit';
-  else if(activeBuffs.ult) fxType = 'ult';
-  else if(activeBuffs.baf) fxType = 'baf';
-  else if(activeBuffs.stack) fxType = 'stack';
-  else if(activeBuffs.artifact) fxType = 'artifact';
-
-  $('last-hit').innerHTML = `<b>${escapeHtml(user)}</b> −${fmt(dmg)}${crit?' 💥 КРИТ!':''}${isArtifact?' 🏺':''}`;
-  const d = $('dmg');
-  d.textContent = '−'+fmt(dmg)+(crit?' КРИТ!':'')+(isArtifact?' 🏺':'') + (activeBuffs.ult && !crit && !isArtifact ? ' УЛЬТА!' : (activeBuffs.baf && !crit && !isArtifact && !activeBuffs.ult ? ' БАФ!' : ''));
-  d.classList.remove('show'); void d.offsetWidth;
-  if(crit) d.classList.add('crit'); else d.classList.remove('crit');
-
-  if(fxType) playHitFx(fxType, { crit });
-
-  const w = $('w'); w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit');
-
-  let xpGain = applyRewardMul(user, CONFIG.xpHitBonus);
-  let ichorGain = applyRewardMul(user, CONFIG.ichorHit||5);
-  if(buffActive(user, 'artifact')) ichorGain += (CONFIG.shop.artifact.ichorBonus || 5);
-  addXP(user.toLowerCase(), user, xpGain);
-  addIchor(user.toLowerCase(), user, ichorGain);
-  if(hp<=0) win(user);
-  checkAchievements(user, user);
-  render(); save();
-
-  try{ bossPostHit(user, dmg); }catch(e){ dbgLog('bossPostHit error:', e); }
-}
-function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function win(killer){
-  const cur = CONFIG.bosses[bossIdx % CONFIG.bosses.length];
-  const sorted = Object.entries(damageTable).sort((a,b)=>b[1]-a[1]);
-  const total = sorted.reduce((s,x)=>s+x[1],0) || 1;
-  lastFight = { boss: cur.name, map: cur.map, killer, date: new Date().toISOString(), list: sorted.map(([user,dmg])=>({user, dmg, pct: Math.round(dmg/total*100)})) };
-  try{ localStorage.setItem('chatboss-lastfight', JSON.stringify(lastFight)); }catch(e){}
-  addXP(killer.toLowerCase(), killer, applyRewardMul(killer, CONFIG.xpKiller));
-  if(sorted[0]) addXP(sorted[0][0].toLowerCase(), sorted[0][0], applyRewardMul(sorted[0][0], CONFIG.xpTop1));
-  for(const [u] of sorted){ addIchor(String(u).toLowerCase(), u, applyRewardMul(u, CONFIG.ichorKillBonus||50)); }
-  const isFinal = (bossIdx % CONFIG.bosses.length) === CONFIG.bosses.length-1;
-  const top = sorted[0];
-  $('win-text').textContent = isFinal ? `Добил: ${killer}! ВСЕ 10 БОССОВ ПОВЕРЖЕНЫ! Участников: ${sorted.length}. Рестарт через 30 сек…` : `Добил: ${killer}${top?` • Топ: ${top[0]} (${fmt(top[1])})`:''}. Участников: ${sorted.length}. Дальше: ${CONFIG.bosses[(bossIdx+1)%CONFIG.bosses.length].name}…`;
-  $('win-list').innerHTML = sorted.length ? '<ol>' + sorted.slice(0,20).map(([u,d],i)=>`<li>${i===0?'👑 ':''}<b>${escapeHtml(u)}</b> <span style="opacity:.7">— ${fmt(d)} (${Math.round(d/total*100)}%)</span></li>`).join('') + '</ol>' + (sorted.length>20?`<div style="margin-top:4px">…и ещё ${sorted.length-20}</div>`:'') : 'Нет участников';
-  const we=$('winner'); we.style.display='none'; we.textContent='';
-  $('win').style.display='flex'; confetti();
-  if(winTimer){ try{clearTimeout(winTimer);}catch(e){} }
-  winTimer=setTimeout(()=>{ bossIdx=(bossIdx+1)%CONFIG.bosses.length; level=bossIdx+1; hp=maxHP(); damageTable={}; cooldowns={}; healLastAt = 0; $('win').style.display='none'; onBossKilled(); render(); save(); winTimer=null; },30000);
-}
-function confetti(){
-  const winEl=$('win'); winEl.querySelectorAll('.confetti').forEach(x=>x.remove());
-  const colors=['#FFB300','#30D158','#0A84FF','#FF453A','#C86BFF','#fff'];
-  for(let i=0;i<30;i++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=Math.random()*100+'%'; c.style.background=colors[i%colors.length]; c.style.animationDuration=(1.5+Math.random()*2)+'s'; c.style.animationDelay=(Math.random()*.8)+'s'; winEl.appendChild(c); }
-}
-function isRecentParticipant(user){ const t = hitTimes[String(user).toLowerCase()]; return !!t && (Date.now() - t) <= PARTICIPANT_WINDOW_MS; }
-function filterRecent(list){ return list.filter(x => isRecentParticipant(x.user)); }
-function getCurrentList(){ const total = Object.values(damageTable).reduce((s,v)=>s+v,0) || 1; return filterRecent(Object.entries(damageTable).sort((a,b)=>b[1]-a[1]).map(([user,dmg])=>({user, dmg, pct: Math.round(dmg/total*100)}))); }
-function getDamageList(){
-  if(hp > 0){ return getCurrentList(); }
-  if(lastFight && lastFight.list) return filterRecent(lastFight.list);
-  try{ const s = JSON.parse(localStorage.getItem('chatboss-lastfight')); if(s && s.list){ lastFight = s; return filterRecent(s.list); } }catch(e){}
-  return [];
-}
-function getNicknames(){ return getDamageList().map(x=>x.user); }
-function copyParticipants(){
-  const list=getDamageList(); if(!list.length){ alert('Список пуст'); return ''; }
-  const text=list.map((x,i)=>`${i+1}. ${x.user} — ${fmt(x.dmg)}${x.pct!=null?` (${x.pct}%)`:''}`).join('\n');
-  const curBoss = CONFIG.bosses[bossIdx % CONFIG.bosses.length].name;
-  const isActive = hp>0 && Object.keys(damageTable).length;
-  const bossName = isActive ? curBoss : ((lastFight&&lastFight.boss)||curBoss);
-  const killerPart = (!isActive && lastFight&&lastFight.killer) ? ` | Добил: ${lastFight.killer}` : ' (бой идёт)';
-  const full=`Босс: ${bossName}${killerPart}\nУчастники (${list.length}):\n`+text;
-  try{ navigator.clipboard.writeText(full); }catch(e){}
-  try{ const ta=document.createElement('textarea'); ta.value=full; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }catch(e){}
-  alert('Скопировано: '+list.length+' участников'); return full;
-}
-function pickWinner(weighted){
-  const list=getDamageList(); if(!list.length){ alert('Нет участников'); return null; }
-  let w;
-  if(weighted){ const total=list.reduce((s,x)=>s+x.dmg,0); let r=Math.random()*total; for(const x of list){ r-=x.dmg; if(r<=0){ w=x; break; } } w=w||list[0]; }
-  else { w=list[Math.floor(Math.random()*list.length)]; }
-  const el=$('winner'); if(el){ el.style.display='block'; el.textContent=`🎉 Победитель: ${w.user}!`; }
-  return w;
-}
-window.getDamageList=getDamageList; window.getNicknames=getNicknames; window.copyParticipants=copyParticipants; window.pickWinner=pickWinner;
-try{ const s=JSON.parse(localStorage.getItem('chatboss-lastfight')); if(s&&s.list) lastFight=s; }catch(e){}
-
-let attackCdMsg = {};
-function tryAttack(user){
-  if(hp <= 0) return false;
-  const frBoss = frozenByBossLeft(user);
-  if(frBoss > 0){ sendChat(`🧊 @${user}, ты заморожен Ледяной Вдовой ещё ${fmtTime(frBoss*1000)} — не можешь бить босса.`); return false; }
-  const tr = trapLeft(user);
-  if(tr > 0){ sendChat(`🛠️ @${user}, ты в механической ловушке ещё ${fmtTime(tr*1000)} — удары недоступны.`); return false; }
-  const bl = blindLeft(user);
-  if(bl > 0){ sendChat(`💥 @${user}, ты ослеплён ещё ${fmtTime(bl*1000)} — не можешь использовать команды на босса.`); return false; }
-  const frLeft = frozenLeft(user);
-  if(frLeft > 0){ sendChat(`🧊 @${user}, ты заморожен ещё ${fmtTime(frLeft*1000)} — не можешь бить босса.`); return false; }
-  const now = Date.now()/1000;
-  const cd = CONFIG.cooldownSec * cooldownMultiplier(user) * (myPerk(user).perk.cd||1);
-  if(cooldowns[user] && now-cooldowns[user] < cd){
-    const left = Math.ceil(cd - (now - cooldowns[user]));
-    const k = String(user).toLowerCase();
-    if(!attackCdMsg[k] || now - attackCdMsg[k] > 10){ attackCdMsg[k] = now; sendChat(`⏳ @${user}, удар на перезарядке — ${left} сек.`); }
-    return false;
-  }
-  cooldowns[user]=now;
-  bumpStat('hits', user, 1);
-  checkAchievements(user, user);
-  trackAttacker(user);
-  const beforeHp = hp;
-  hit(user);
-  const dealt = beforeHp - hp;
-  const nextCd = Math.ceil(cd);
-  const mins = Math.floor(nextCd / 60);
-  const secs = nextCd % 60;
-  const cdText = mins > 0 ? `${mins} мин ${secs} сек` : `${secs} сек`;
-  sendChat(`💥 @${user} нанёс ${fmt(dealt)} урона! Следующий удар через ${cdText}.`);
-  return true;
-}
-function simulateHit(){ const n=['luna','xX_нагибатор_Xx','тихий_снайпер','chat_legend'][Math.floor(Math.random()*4)]; addXP('test', 'test', 0); tryAttack(n+'_'+Math.floor(Math.random()*99)); }
-function resetBoss(requester){
-  if(winTimer){ try{clearTimeout(winTimer);}catch(e){} winTimer=null; }
-  bossIdx=0; level=1; hp=maxHP();
-  damageTable={}; cooldowns={}; lastFight=null; hitTimes={}; healLastAt = 0;
-  activeBomb = null; bombLastAt = 0; bombLastWinAt = 0; bombGuessAt = {};
-  onBossKilled();
-  try{ localStorage.removeItem('chatboss-lastfight'); }catch(e){}
-  try{ const w=$('winner'); if(w){w.style.display='none'; w.textContent='';} }catch(e){}
-  try{ $('win-list').innerHTML=''; $('win-text').textContent=''; }catch(e){}
-  $('win').style.display='none'; render(); save();
-  dbgLog('Босс сброшен, участники очищены' + (requester ? ' по команде '+requester : ''));
-}
-function toggleTheme(){}
-const STORE_KEY='chatboss-cs10-v1';
-function save(){ try{localStorage.setItem(STORE_KEY,JSON.stringify({hp,bossIdx,level,damageTable,hitTimes}));}catch(e){} }
-function load(){
-  try{ if(new URLSearchParams(location.search).get('fresh')==='1'){ localStorage.removeItem(STORE_KEY); localStorage.removeItem('chatboss-ios'); localStorage.removeItem('chatboss-lastfight'); lastFight=null; bossIdx=0; level=1; hp=maxHP(); damageTable={}; hitTimes={}; healLastAt=0; return; } }catch(e){}
-  try{
-    localStorage.removeItem('chatboss-ios');
-    const s=JSON.parse(localStorage.getItem(STORE_KEY));
-    if(s && typeof s.bossIdx==='number' && s.bossIdx>=0 && s.bossIdx<CONFIG.bosses.length){ bossIdx=s.bossIdx; level=bossIdx+1; damageTable=s.damageTable||{}; hitTimes=s.hitTimes||{}; const m=maxHP(); hp = (typeof s.hp==='number' && s.hp>0 && s.hp<=m) ? s.hp : m; }
-    else { bossIdx=0; level=1; hp=maxHP(); damageTable={}; hitTimes={}; }
-  }catch(e){ bossIdx=0; level=1; try{hp=maxHP();}catch(_){} damageTable={}; hitTimes={}; }
-  healLastAt = 0;
-}
-function tickClock(){ try{$('clock').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}catch(e){} }
-setInterval(tickClock,10000); tickClock();
-let ws, lastChatDebug=null;
-function dbgLog(...a){ try{ console.log('[boss]', ...a); const el=$('debug-log'); if(el){ const line=document.createElement('div'); line.textContent=a.map(x=>{try{return typeof x==='string'?x:JSON.stringify(x);}catch(e){return String(x);}}).join(' '); el.prepend(line); while(el.children.length>8) el.lastChild.remove(); } }catch(e){} }
-function extractText(d, e){
-  const cands = [d.text, d.messageText, d.msg, d.content, d.chatMessage, d.message?.text, d.message?.message, d.data?.text, e?.data?.text, e?.data?.message?.message, e?.data?.message?.text, (typeof d.message==='string'?d.message:null), (typeof e?.data?.message==='string'?e.data.message:null)];
-  for(const c of cands){ if(typeof c==='string'&&c.trim()) return c; }
-  try{ const stack=[d, e?.data]; let n=0; while(stack.length&&n<80){ n++; const o=stack.pop(); if(typeof o==='string'){ if(o.trim().startsWith('!')&&o.length<500) return o; continue; } if(o&&typeof o==='object'){ for(const k in o){ try{stack.push(o[k]);}catch(_){}} } } }catch(_){}
-  return '';
-}
-function extractUser(d, e){
-  const dd=d||{}; const u = dd.user || dd.message?.user || dd.data?.user || e?.data?.user || e?.data?.message?.user || {};
-  const name = u.name||u.login||u.userName||u.userLogin||u.displayName||u.display_name||u.username||dd.userName||dd.username||dd.userLogin||dd.login||dd.message?.username||dd.message?.displayName||dd.message?.userName||e?.data?.userName||e?.data?.message?.username||'anon';
-  return {obj:u, name:String(name)};
-}
-const BOSS_VER="v25.15-fx-crit-baf-ult-stack-artifact";
-function normCmd(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/_/g,' ').replace(/ё/g,'е'); }
-function getBroadcasterLogin(d){ const c=[d.broadcaster?.login,d.broadcaster?.name,d.broadcasterName,d.broadcaster_login,d.channel,d.channelName,d.channel_login,d.room,d.roomName,d.broadcastUser,d.owner]; for(const x of c){ if(typeof x==='string'&&x.trim()) return x.trim().toLowerCase(); } return null; }
-
-function isPrivileged(d, login){
-  const low=String(login||'').toLowerCase();
-  const wl=(CONFIG.modNicks||[]).map(s=>String(s).toLowerCase());
-  if(low && wl.includes(low)) return true;
-  if(low && CONFIG.mainAdmin && low===String(CONFIG.mainAdmin).toLowerCase()) return true;
-  if(low && CONFIG.broadcasterLogin && low===String(CONFIG.broadcasterLogin).toLowerCase()) return true;
-  const u = (d && (d.user || d.message?.user || d.data?.user)) || {};
-  const flat = Object.assign({}, d, u);
-  if (u.isBroadcaster || u.isModerator || u.isMod) return true;
-  if (d.isBroadcaster || d.isModerator) return true;
-  if (d.message?.isBroadcaster || d.message?.isModerator) return true;
-  if (d.fromBroadcaster || d.fromModerator) return true;
-  const t = String(u.type || u.userType || d.userType || '').toLowerCase();
-  if(t === 'broadcaster' || t === 'moderator' || t === 'mod' || t.includes('broadcaster') || t.includes('moderator')) return true;
-  const b = String(u.badges || u.badge || u.badgeList || d.badges || d.message?.badges || '').toLowerCase();
-  if(b.includes('broadcaster') || b.includes('moderator')) return true;
-  const arr = u.badgesArray || u.badgeList || d.badgesArray || [];
-  if(Array.isArray(arr) && arr.some(x => { const s = String((x && x.name) || (x && x.id) || x).toLowerCase(); return s.includes('moderator') || s.includes('broadcaster'); })) return true;
-  return false;
-}
-
-function sendChat(text){
-  if(!text) return;
-  if(!ws||ws.readyState!==1){ dbgLog('sendChat НЕ отправлен (нет WS):', text); return; }
-  dbgLog('sendChat → чат:', text);
-  try{ ws.send(JSON.stringify({request:"DoAction", action:{name: CONFIG.chatActionName}, args:{message:text}, id:"boss-say-"+Date.now()})); }catch(e){}
-}
-function modShowParticipants(requester){
-  const list=getDamageList();
-  if(!list.length){ sendChat('Пока никто не бил босса — участников нет. Бейте !удар!'); return; }
-  const isActive = hp>0;
-  const curBoss = CONFIG.bosses[bossIdx%CONFIG.bosses.length].name;
-  const boss = isActive ? curBoss : ((lastFight&&lastFight.boss)||curBoss);
-  dbgLog('!участники: '+list.length+' в чат, без оверлея; босс='+boss+' active='+isActive);
-  const nicks=list.map(x=>x.user);
-  let msg=`Участники боя за ${boss} (${nicks.length}): `+nicks.join(', ');
-  if(msg.length>440) msg=msg.slice(0,437)+'…';
-  sendChat(msg);
-}
-function showTopChat(){
-  const t=topList(5);
-  if(!t.length){ sendChat('Топ чата пуст — напишите что-нибудь!'); return; }
-  sendChat(`🏆 Топ чата: `+t.map((x,i)=>`${i+1}. @${x.nick} (${x.lvl} lvl, ${fmt(x.xp)} XP)`).join(' • '));
-  dbgLog('!топ: в чат, без оверлея');
-}
-
-function connect(){
-  try{
-    ws=new WebSocket(CONFIG.wsUrl);
-    ws.onopen=()=>{ $('status').textContent='✓ Подключено к Streamer.bot ('+CONFIG.wsUrl+')'; try{$('debug-ws').textContent='OK '+CONFIG.wsUrl;}catch(e){} ws.send(JSON.stringify({request:"Subscribe",id:"boss-v25",events:{Twitch:["ChatMessage","StreamOnline","StreamOffline"],YouTube:["ChatMessage"],General:["Custom"]}})); };
-    ws.onclose=()=>{ $('status').textContent='⚠️ Нет связи со Streamer.bot ('+CONFIG.wsUrl+') — проверь порт'; try{$('debug-ws').textContent='НЕТ СВЯЗИ';}catch(e){} setTimeout(connect,3000); };
-    ws.onerror=()=>{ try{ws.close();}catch(e){} };
-    ws.onmessage=ev=>{
-      try{
-        const msg=JSON.parse(ev.data); const e=msg.event||{}; const d=msg.data||e.data||{};
-        if(msg.status) return;
-        if(!e.source) return;
-        if(e.source==='Twitch' && (e.type==='StreamOnline' || e.type==='StreamOffline')){
-          if(e.type==='StreamOnline') resetMsgCounter('новый стрим (StreamOnline)');
-          return;
-        }
-        if(e.type==='ChatMessage'){
-          const {obj:userObj,name:user}=extractUser(d,{data:e.data});
-          try{
-            const botNames=['nightbot','streamelements','moobot','fossabot','wizebot','streamlabs','commanderroot','supibot','phantombot'];
-            const lowU=String(user||'').toLowerCase();
-            const ub=userObj||{};
-            if(ub.isBot||ub.bot||ub.is_bot||d.isBot||d.bot||d.fromBot) return;
-            if(botNames.includes(lowU)) return;
-            const chName=String(CONFIG.chatActionName||'').toLowerCase();
-            if(chName&&lowU&&chName.includes(lowU)) return;
-          }catch(_){}
-          const raw=extractText(d,{data:e.data});
-          if(!raw) return;
-          let cleanText = raw.replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
-          if(!cleanText) return;
-          const text = cleanText.toLowerCase();
-
-          bumpMsgCounter(user);
-          bumpStat('messages', user, 1);
-
-          if(checkBombGuess(user, cleanText)) return;
-
-          const frBoss = frozenByBossLeft(user);
-          const tr = trapLeft(user);
-          const bl = blindLeft(user);
-
-          if(frBoss > 0 || tr > 0 || bl > 0){
-            const allowed = text.includes('!мойбаф') || text.includes('!команды') || text.includes('!команда') || text.includes('!статус') || text.includes('!ранг') || text.includes('!баланс');
-            if(!allowed){
-              const k = String(user).toLowerCase();
-              const now = Date.now();
-              if(!blindWarnAt[k] || now - blindWarnAt[k] > 15000){
-                blindWarnAt[k] = now;
-                let why = '';
-                if(frBoss > 0) why = `🧊 ты заморожен Ледяной Вдовой ещё ${fmtTime(frBoss*1000)}`;
-                else if(tr > 0) why = `🛠️ ты в ловушке Инженера ещё ${fmtTime(tr*1000)}`;
-                else if(bl > 0) why = `💥 ты ослеплён ещё ${fmtTime(bl*1000)}`;
-                sendChat(`@${user}, ${why} — команды босса и бафы недоступны.`);
-              }
-              return;
-            }
-          }
-
-          const frLeft = frozenLeft(user);
-          if(frLeft > 0){
-            if(text.includes('!заморозка') || text.includes('!статус')) { sendChat(`🧊 @${user}, ты заморожен — осталось ${fmtTime(frLeft*1000)}. Пока не можешь бить босса и использовать команды.`); return; }
-            if(text.includes('!мойбаф') || text.includes('!команды') || text.includes('!команда')) { /* allowed */ }
-            else {
-              const k = String(user).toLowerCase(); const now = Date.now();
-              if(!frozenWarnAt[k] || now - frozenWarnAt[k] > 15000){ frozenWarnAt[k] = now; sendChat(`🧊 @${user}, ты заморожен ещё ${fmtTime(frLeft*1000)} — команды недоступны.`); }
-              return;
-            }
-          }
-
-          try{
-            const k=String(user).toLowerCase(); const now=Date.now()/1000;
-            const prev=xpData[k];
-            if(!prev || !prev.lastMsg || now-prev.lastMsg>=CONFIG.xpCooldown){ addXP(k,user,CONFIG.xpPerMsg); if(xpData[k]) xpData[k].lastMsg=now, saveXP(); }
-            else if(prev){ prev.nick=user; }
-          }catch(e2){}
-
-          const priv=isPrivileged(Object.assign({},d,{user:userObj}),user);
-          dbgLog(`💬 ${user} [${priv?'МОД':'зритель'}]:`, cleanText);
-
-          if(text.includes('!награда') || text.includes('!приз')){ showRewards(user); return; }
-          if(text.includes('!команды') || text.includes('!команда') || text.includes('!commands') || text.includes('!help') || text.includes('!помощь')){
-            const msg = `Команды (все с ! в начале): удар / атака / мог — бить босса • ранг — твой уровень • топ — топ чата • урон — твой урон • баланс / ихор — XP и Ихор • статистика — твоя статистика • достижения — прогресс ачивок • плюшки — бонусы титулов • магазин — покупки • стак — стакающийся бафф (50🩸, до 5 стаков) • заморозка @ник — заморозить игрока (150🩸) • баф / ульта / артефакт — купить бафф • мойбаф — активные баффы • хил — полечить босса • шулер — 500 XP + 50 🩸 (шанс 25%, ×2, кд 2 мин) • дуэль — вызвать на дуэль • дуэль статус — очередь дуэлей • сезон — инфа о сезоне • награда — призы сезона • участники — список (модеры) • закрыть — закрыть окно победы (модеры) • 💣 разминирование — раз в 15 мин бот пишет код со звёздочкой, угадай букву под * и напиши её в чат (300🩸 + 200 XP, попытка раз в 7 сек)`;
-            sendChat(msg.length > 480 ? msg.slice(0, 477) + '…' : msg);
-            return;
-          }
-          if(text.includes('!шулер') || text.includes('!shuler') || text.includes('!gambler')){
-            if(trapLeft(user) > 0 || blindLeft(user) > 0){ sendChat(`@${user}, ты не можешь играть в шулера — ты в ловушке/ослеплён.`); return; }
-            tryGambler(user); return;
-          }
-          if(text.includes('!магазин') || text.includes('!shop')){ showShop(user); return; }
-          if(text.includes('!стак') || text.includes('!stack') || text.includes('!стака')){ tryBuyStacker(user); return; }
-          if(text.includes('!заморозка') || text.includes('!freeze') || text.includes('!заморозить')){
-            const m = cleanText.match(/(?:!заморозка|!freeze|!заморозить)\s+@?(\S+)/i);
-            const target = m ? m[1] : '';
-            tryFreeze(user, target); return;
-          }
-          if(text.includes('!баф') || text.includes('!buff')){ tryBuyBaf(user); return; }
-          if(text.includes('!ульта') || text.includes('!ult')){ tryBuyUlt(user); return; }
-          if(text.includes('!артефакт') || text.includes('!artifact')){ tryBuyArtifact(user); return; }
-          if(text.includes('!хил') || text.includes('!heal')){ tryHeal(user); return; }
-          if(text.includes('!удар') || text.includes('!атака') || text.includes('!attack') || text.includes('!хит') || text.includes('!hit') || text.includes('!бит') || text.includes('!мог')) { tryAttack(user); return; }
-          if(text.includes('!ранг') || text.includes('!rank') || text.includes('!мой ранг') || text.includes('!lvl') || text.includes('!лвл')){
-            const r=myRank(user);
-            sendChat(r?`@${r.nick} • ${r.lvl} lvl (${r.title}) • ${fmt(r.xp)} XP • топ-${r.pos} из ${r.total} • до ${r.lvl+1} lvl: ${fmt(r.need)} XP • бонус: ${perkText(r.lvl)}`:`@${user}, у тебя пока 0 XP — напиши что-нибудь в чат!`);
-            return;
-          }
-          if(text.includes('!плюшки')||text.includes('!perks')||text.includes('!титулы')||text.includes('!бонусы')){
-            sendChat(`Команды пиши с ! в начале. Плюшки титулов: 🥉 Боец(2) +5% урон | 🥈 Сильвер(4) +10% урон, −5% кд, +1% крит | 🥇 Голд(7) +15% урон, −10% кд, +2% крит | ⭐ Лем(10) +25% урон, −20% кд, +3% крит, Щит 20% | 🌍 Глобал(15) +35% урон, −30% кд, +5% крит, Щит 40% | 👑 Легенда(20) +50% урон, −40% кд, +8% крит, Щит 60% | 🦇 Миф(25) +60% урон, −50% кд, +10% крит, Щит 70% | 🔱 Божество(30) +70% урон, −60% кд, +15% крит, Щит 80%. Свой бонус смотри командой «ранг»`);
-            return;
-          }
-          if(text.includes('!топ') || text.includes('!top') || text.includes('!xp топ')){ showTopChat(); return; }
-          if(text.includes('!баланс') || text.includes('!ихор') || text.includes('!balance') || text.includes('!кошелек') || text.includes('!кошелёк')){
-            sendChat(`@${user} • 🩸 Ихор: ${fmt(myIchor(user))} • XP: ${fmt(xpData[String(user).toLowerCase()]?xpData[String(user).toLowerCase()].xp:0)}`);
-            return;
-          }
-          if(text.includes('!статистика') || text.includes('!stats') || text.includes('!stat')){ showStats(user); return; }
-          if(text.includes('!мойбаф')||text.includes('!моибафы')||text.includes('!mybuff')){
-            const b=getBuff(user); const now=nowMs(); const f=(ts)=>{ const s=Math.max(0,Math.ceil((ts-now)/1000)); return Math.floor(s/60)+' мин '+String(s%60).padStart(2,'0'); };
-            const parts=[];
-            if(b.baf&&b.baf>now) parts.push(`⚡ БАФ ещё ${f(b.baf)}`);
-            if(b.ult&&b.ult>now) parts.push(`🌟 УЛЬТА ещё ${f(b.ult)}`);
-            if(b.artifact&&b.artifact>now) parts.push(`🏺 АРТЕФАКТ ещё ${f(b.artifact)}`);
-            const st = stackerGet(user);
-            if(st.n > 0) parts.push(`💠 СТАК ×${st.n} (${Math.floor((st.until-now)/60000)} мин)`);
-            if(frozenLeft(user) > 0) parts.push(`🧊 ЗАМОРОЗКА ещё ${fmtTime(frozenLeft(user)*1000)}`);
-            if(frozenByBossLeft(user) > 0) parts.push(`🧊 ЛЁД ВДОВЫ ещё ${fmtTime(frozenByBossLeft(user)*1000)}`);
-            if(trapLeft(user) > 0) parts.push(`🛠️ ЛОВУШКА ещё ${fmtTime(trapLeft(user)*1000)}`);
-            if(blindLeft(user) > 0) parts.push(`💥 ОСЛЕПЛЕНИЕ ещё ${fmtTime(blindLeft(user)*1000)}`);
-            const scd = shopCdLeft(user);
-            if(scd > 0) parts.push(`⏳ покупка бафов: ${Math.floor(scd/60)}:${String(scd%60).padStart(2,'0')}`);
-            sendChat(parts.length?`@${user}: `+parts.join(' • ')+` • ихор: ${fmt(myIchor(user))}🩸`:`@${user}, баффов нет. Магазин: !магазин • баланс: ${fmt(myIchor(user))}🩸`);
-            return;
-          }
-          if(text.includes('!сезон')){ sendChat(`🏆 Сезон ${season} • участников: ${Object.keys(xpData).length} • ранг — твой уровень • топ — лучшие • магазин — покупки`); return; }
-          if(text.includes('!урон') || text.includes('!мой урон') || text.includes('!mydmg') || text.includes('!dmg')){
-            const list=getDamageList();
-            if(!list.length){ sendChat('Пока никто не бил босса. Бей !удар!'); return; }
-            const me=list.findIndex(x=>x.user.toLowerCase()===String(user).toLowerCase());
-            if(me<0){ sendChat(`@${user}, ты ещё не бил босса. Пиши «удар» (команды — с ! в начале)!`); return; }
-            const curBoss=CONFIG.bosses[bossIdx%CONFIG.bosses.length].name;
-            const x=list[me];
-            sendChat(`@${user}, твой урон по ${curBoss}: ${fmt(x.dmg)} (${x.pct}%) • место ${me+1} из ${list.length}`);
-            return;
-          }
-          if(text.includes('!дуэль') || text.includes('!дуель') || text.includes('!duel')){
-            if(text.includes('статус')) {
-               const st = duelStatus();
-               sendChat(st.left>0 ? `⏳ До дуэлей: ${Math.floor(st.left/60)} мин ${st.left%60} сек` : (st.waiting.length ? `⚔️ В очереди: @${st.waiting.join(' + @')} — нужен второй: !дуэль` : `⚔️ Очередь пуста. Напиши !дуэль чтобы вызвать!`));
-               return;
-            }
-            tryDuel(user); return;
-          }
-          if(text.includes('!закрыть') || text.includes('!close')){
-            if(!priv){ sendChat(`@${user}, команда только для модераторов.`); return; }
-            $('win').style.display='none';
-            if(winTimer){ try{clearTimeout(winTimer);}catch(e){} winTimer=null; }
-            sendChat(`✅ Окно победы закрыто. Босс: ${CONFIG.bosses[bossIdx%CONFIG.bosses.length].name}`);
-            return;
-          }
-          if(text.includes('!участники') || text.includes('!participants')){
-            if(!priv){ sendChat(`@${user}, список участников доступен модераторам.`); return; }
-            modShowParticipants(user); return;
-          }
-          if(text.includes('!сброс') || text.includes('!reset')){
-            if(!priv){ sendChat(`@${user}, сброс доступен модераторам.`); return; }
-            resetBoss(user); sendChat(`🔄 @${user} сбросил босса. Новый бой: ${CONFIG.bosses[0].name}!`);
-            return;
-          }
-          if(text.includes('!достижения') || text.includes('!ach') || text.includes('!ачивки')){ showAchievements(user); return; }
-        }
-      }catch(err){ dbgLog('Ошибка обработки WS:', err); }
-    };
-  }catch(e){ setTimeout(connect,3000); }
-}
-
-/* ==== INIT ==== */
-loadMsgCounter();
-loadXP();
-loadIchor();
-loadStats();
-loadAch();
-load();
-render();
-renderTop();
-connect();
-setInterval(cleanupBuffs, 1000);
-setInterval(cleanupBossStates, 1000);
-setInterval(()=>{ try{tickBossRegen();}catch(e){} }, 5000);
-setInterval(()=>{ try{ renderBuffPills(); renderBossPills(); }catch(e){} }, 1000);
-setInterval(()=>{ try{ save(); }catch(e){} }, 10000);
-
-if(new URLSearchParams(location.search).get('debug')==='1'){ try{ $('debug').style.display='block'; $('demo').style.display='flex'; }catch(e){} }
-</script>
 </body>
 </html>
