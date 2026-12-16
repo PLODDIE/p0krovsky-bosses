@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>p0krovsky — ЧАТ-БОССЫ | Гайд по боссам и командам v27</title>
-<meta name="description" content="Гайд по чат-боссам стрима p0krovsky: 10 боссов с уникальными способностями, все команды, магазин за Ихор, защита, меч, топор, кости, крит/дпс-бафы, дуэли, ранги, бомба, викторина и Собери слово. Бей босса командой !удар.">
+<title>p0krovsky — ЧАТ-БОССЫ | Гайд по боссам и командам v29 • новый сезон</title>
+<meta name="description" content="Гайд по чат-боссам стрима p0krovsky: 10 боссов с ивентами, все команды, магазин за Ихор, лавка с оружием, шмотом и бижей, мегахил, вызов, сундук Пандоры, дуэли, ранги, бомба, викторина и Собери слово. Бей босса командой !удар.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -119,6 +119,15 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
   .boss .art{width:56px;height:56px}
   .boss .nm{font-size:14px}
 }
+.sub-h{font-size:17px;font-weight:900;margin:22px 0 4px}
+.sub-h span{color:var(--acc)}
+.sub-p{color:var(--sub);font-size:13px;margin-bottom:10px;max-width:760px}
+.item.prem{border-color:var(--purple);box-shadow:0 0 18px #c86bff22}
+.item.prem .price{color:#e0a6ff}
+.item .tag{font-size:11px;font-weight:800;color:var(--purple)}
+.ev .item{border-color:#ff453a33}
+.ev .item .tag{color:var(--red)}
+.ev .item .price{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -127,18 +136,18 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
 <div class="hero"><div class="wrap">
   <div class="badge">🔴 TWITCH.TV/P0KROVSKY • CS2 • ВЕЧЕРАМИ</div>
   <h1>ЧАТ-<span>БОССЫ</span></h1>
-  <p>Ты не просто смотришь стрим — ты рейд. Весь чат бьёт одного босса командой <b style="color:#fff">!удар</b>. 10 боссов с уникальными способностями, ранги, Ихор 🩸, защита, меч, топор, кости, бафы, бомба, викторина, Собери слово и скины для ТОП-3.</p>
+  <p>Ты не просто смотришь стрим — ты рейд. Весь чат бьёт одного босса командой <b style="color:#fff">!удар</b>. 10 боссов с уникальными способностями и ивентами, ранги, Ихор 🩸, лавка с оружием, шмотом и бижей, защита, меч, топор, мегахил, кости, вызовы, сундук Пандоры, бомба, викторина, Собери слово и скины для ТОП-3.</p>
   <div class="btns">
     <a class="btn" href="https://twitch.tv/p0krovsky" target="_blank">Смотреть и бить 🔥</a>
     <a class="btn ghost" href="#bosses">Гайд по боссам</a>
   </div>
   <div class="stats">
     <div class="stat"><b>10</b>боссов</div>
-    <div class="stat"><b>~342K</b>HP у финала</div>
+    <div class="stat"><b>~8,5M</b>HP у финала</div>
     <div class="stat"><b>90 сек</b>кулдаун удара*</div>
     <div class="stat"><b>300₽</b>скин за 1 место</div>
   </div>
-  <div><span class="ver">v27 • актуально на 14.12.2026</span></div>
+  <div><span class="ver">v29 • новый сезон • актуально на 16.12.2026</span></div>
 </div></div>
 
 <div class="wrap">
@@ -147,8 +156,8 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
 <section id="bosses">
   <div class="sec-head">
     <div>
-      <h2>👹 Все <span>10 боссов</span> • v27</h2>
-      <p class="lead">Добил одного — сразу приходит следующий, сильнее. У каждого — своя пассивка/способность, которая может сработать в бою. Полоска показывает запас HP: зелёный — разогрев, жёлтый — середина, красный — жесть. HP увеличено ×3 от старого сезона.</p>
+      <h2>👹 Все <span>10 боссов</span> • v29</h2>
+      <p class="lead">Добил одного — сразу приходит следующий, сильнее. У каждого — своя пассивка и свои ивенты, которые включаются по ходу боя. Полоска показывает запас HP: зелёный — разогрев, жёлтый — середина, красный — жесть. В новом сезоне HP боссов выросло ×25, зато у чата теперь есть оружие, шмот и бижа.</p>
     </div>
   </div>
   <div class="grid">
@@ -156,23 +165,23 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
     <div class="boss easy">
       <div class="art"><img src="bosses/boss1-joe.png" alt="Тихий Джо" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🎯'}))"></div>
       <div class="meta"><div class="num">1 • ЛЕГКИЙ</div><div class="nm">Тихий Джо</div><div class="map">Overpass</div>
-        <div class="hpbar"><i style="width:17%"></i></div><div class="hpnum">56 925 HP</div>
-        <div class="ability"><b>🎯 Тихушник + Уворот:</b> 30% — уворачивается от удара (<b>0 урона</b>). 5% — хилится на <b>3% макс HP</b> после удара.</div>
+        <div class="hpbar"><i style="width:17%"></i></div><div class="hpnum">1 423 125 HP</div>
+        <div class="ability"><b>🎯 Тихушник + Уворот:</b> 30% — уворачивается от удара (<b>0 урона</b>). 5% — хилится на <b>3% макс HP</b> после удара. Топор пробивает уворот.</div>
       </div>
     </div>
 
     <div class="boss easy">
       <div class="art"><img src="bosses/boss2-widow.png" alt="Ледяная Вдова" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🕷️'}))"></div>
       <div class="meta"><div class="num">2 • ХОЛОД</div><div class="nm">Ледяная Вдова</div><div class="map">Winter</div>
-        <div class="hpbar"><i style="width:20%"></i></div><div class="hpnum">68 310 HP</div>
-        <div class="ability"><b>🧊 Лёд + Проклятье:</b> 10% — замораживает атакующего на <b>2 мин</b>. 5% — проклятье: КД удара вырастает до <b>3–5 мин</b> (кд проклятья 10 мин).</div>
+        <div class="hpbar"><i style="width:20%"></i></div><div class="hpnum">1 747 556 HP</div>
+        <div class="ability"><b>🧊 Лёд + Проклятье:</b> 3% — замораживает атакующего на <b>2 мин</b>. 3% — проклятье: КД удара вырастает до <b>3–5 мин</b> (кд проклятья 10 мин). 4% — ❄️ <b>Заморозка времени</b> на 15 сек: у всех КД 0, способности босса не работают, +50 XP за удар.</div>
       </div>
     </div>
 
     <div class="boss easy">
       <div class="art"><img src="bosses/boss3-ghost.png" alt="Призрак" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'👻'}))"></div>
       <div class="meta"><div class="num">3 • НЕВИДИМКА</div><div class="nm">Призрак</div><div class="map">Office</div>
-        <div class="hpbar"><i style="width:24%"></i></div><div class="hpnum">83 490 HP</div>
+        <div class="hpbar"><i style="width:24%"></i></div><div class="hpnum">2 087 250 HP</div>
         <div class="ability"><b>👻 Уклонение + Лайфстил:</b> 5% — уворот (<b>0 урона</b>). Каждые 9 мин на 2 мин включает лайфстил — <b>восстанавливает весь нанесённый ему урон</b>.</div>
       </div>
     </div>
@@ -180,61 +189,61 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
     <div class="boss mid">
       <div class="art"><img src="bosses/boss4-colonel.png" alt="Полковник" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🪖'}))"></div>
       <div class="meta"><div class="num">4 • ДИСЦИПЛИНА</div><div class="nm">Полковник</div><div class="map">Mirage</div>
-        <div class="hpbar"><i style="width:29%"></i></div><div class="hpnum">98 670 HP</div>
-        <div class="ability"><b>🛡️ Приказ:</b> 3% — щит на <b>2 мин</b>, урон по нему −70%.</div>
+        <div class="hpbar"><i style="width:29%"></i></div><div class="hpnum">2 466 750 HP</div>
+        <div class="ability"><b>🛡️ Приказ + Цепь:</b> 3% — щит на <b>2 мин</b>, урон по нему −70%. 4% — 🪖 <b>Приказ</b>: всем написать ДИСЦИПЛИНА. На 70/40/10% HP — 🔗 <b>Цепь</b>: удары по очереди от разных бойцов.</div>
       </div>
     </div>
 
     <div class="boss mid">
       <div class="art"><img src="bosses/boss5-rat.png" alt="Крысиный Король" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🐀'}))"></div>
       <div class="meta"><div class="num">5 • ОРДА + ЯРОСТЬ</div><div class="nm">Крысиный Король</div><div class="map">Inferno</div>
-        <div class="hpbar"><i style="width:37%"></i></div><div class="hpnum">125 235 HP</div>
-        <div class="ability"><b>🐀 Кража + Ярость:</b> 5% — крадёт <b>100 XP и 10 🩸</b>. Каждые 30 ударов — <b>ЯРОСТЬ 5 мин</b>: урон −80%, криты отключены.</div>
+        <div class="hpbar"><i style="width:37%"></i></div><div class="hpnum">3 130 875 HP</div>
+        <div class="ability"><b>🐀 Кража + Ярость:</b> 5% — крадёт <b>100 XP и 10 🩸</b>. Каждые 30 ударов — <b>ЯРОСТЬ 5 мин</b>: урон −80%, криты отключены. Топор пробивает ярость.</div>
       </div>
     </div>
 
     <div class="boss mid">
       <div class="art"><img src="bosses/boss6-engineer.png" alt="Инженер" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🛠️'}))"></div>
       <div class="meta"><div class="num">6 • БРОНЯ</div><div class="nm">Инженер</div><div class="map">Vertigo</div>
-        <div class="hpbar"><i style="width:44%"></i></div><div class="hpnum">151 800 HP</div>
-        <div class="ability"><b>🛠️ Ловушка:</b> 3% — ловушка на <b>5 мин</b>: без ударов, шулера и дуэлей.</div>
+        <div class="hpbar"><i style="width:44%"></i></div><div class="hpnum">3 795 000 HP</div>
+        <div class="ability"><b>🛠️ Ловушка + Контракт + Чертёж:</b> 3% — ловушка на <b>5 мин</b>: без ударов, шулера и дуэлей. На 70/40/10% HP — 🩸 <b>Кровавый контракт</b>. Каждые 25 000 урона — 📐 <b>Чертёж</b>.</div>
       </div>
     </div>
 
     <div class="boss mid">
       <div class="art"><img src="bosses/boss7-market.png" alt="Чёрный Рынок" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'💼'}))"></div>
       <div class="meta"><div class="num">7 • ЗОЛОТО</div><div class="nm">Чёрный Рынок</div><div class="map">Tuscan</div>
-        <div class="hpbar"><i style="width:50%"></i></div><div class="hpnum">170 775 HP</div>
-        <div class="ability"><b>💼 Обнуление:</b> 3% — снимает <b>все бафы</b> с атакующего (включая стаки, крит-заряды и ДПС).</div>
+        <div class="hpbar"><i style="width:50%"></i></div><div class="hpnum">4 269 375 HP</div>
+        <div class="ability"><b>💼 Обнуление + Аукцион:</b> 3% — снимает <b>все бафы</b> с атакующего (стаки, крит-заряды, ДПС). Каждые 30 000 урона — 💼 <b>Аукцион</b> бафов за XP.</div>
       </div>
     </div>
 
     <div class="boss hard">
       <div class="art"><img src="bosses/boss8-guardian.png" alt="Хранитель Бункера" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🛡️'}))"></div>
       <div class="meta"><div class="num">8 • ТАНК</div><div class="nm">Хранитель Бункера</div><div class="map">Nuke</div>
-        <div class="hpbar"><i style="width:67%"></i></div><div class="hpnum">227 700 HP</div>
-        <div class="ability"><b>♾️ Неуязвимость:</b> каждый <b>15-й удар</b> — 2 мин неуязвимости; 2% — хил на нанесённый урон.</div>
+        <div class="hpbar"><i style="width:67%"></i></div><div class="hpnum">5 692 500 HP</div>
+        <div class="ability"><b>♾️ Неуязвимость + Код:</b> каждый <b>15-й удар</b> — 2 мин неуязвимости; 2% — хил на нанесённый урон. Каждые 30 000 урона — 🔢 <b>Код Хранителя</b>.</div>
       </div>
     </div>
 
     <div class="boss hard">
       <div class="art"><img src="bosses/boss9-butcher.png" alt="Мясник" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'🔪'}))"></div>
       <div class="meta"><div class="num">9 • RAGE</div><div class="nm">Мясник</div><div class="map">Dust II</div>
-        <div class="hpbar"><i style="width:83%"></i></div><div class="hpnum">284 625 HP</div>
-        <div class="ability"><b>🔪 Регенерация:</b> пассивно <b>+1% макс HP каждые 5 минут</b>.</div>
+        <div class="hpbar"><i style="width:83%"></i></div><div class="hpnum">7 115 625 HP</div>
+        <div class="ability"><b>🔪 Регенерация + Крюк:</b> пассивно <b>+1% макс HP каждые 5 минут</b>. Каждые 50 000 урона — 🔪 <b>Мясной крюк</b>: один боец прикован, босс лечится.</div>
       </div>
     </div>
 
     <div class="boss final">
       <div class="art"><img src="bosses/boss10-final.png" alt="Последний Аргумент" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'☢️'}))"></div>
       <div class="meta"><div class="num">10 • ФИНАЛ</div><div class="nm">Последний Аргумент</div><div class="map">Nuke Final</div>
-        <div class="hpbar"><i style="width:100%"></i></div><div class="hpnum">341 550 HP • легенда</div>
-        <div class="ability"><b>☢️ Арсенал:</b> 3% — ослепляет <b>3 последних</b> бойцов на 3 мин; 10% — снимает <b>все бафы у всех</b> (кд 10 мин); каждый <b>30-й удар</b> — +5000 HP.</div>
+        <div class="hpbar"><i style="width:100%"></i></div><div class="hpnum">8 538 750 HP • легенда</div>
+        <div class="ability"><b>☢️ Арсенал + Масса:</b> 3% — ослепляет <b>3 последних</b> бойцов на 3 мин; 2% — снимает <b>все бафы</b> у атакующего (кд 10 мин); каждый <b>30-й удар</b> — +5000 HP. 5% — ☢️ <b>Критическая масса</b>.</div>
       </div>
     </div>
 
   </div>
-  <p class="muted" style="margin-top:10px">💡 Подсказка: HP в виджете совпадает с этим списком. Полоска ниже 25% — у босса «рейдж», но твой урон по нему падает на 20%. Способности срабатывают автоматически. *Базовый КД удара — 90 сек, но его можно снизить бафом ДПС до 5 сек, рангами и Бафом. Проклятье Вдовы поднимает КД до 3–5 мин. Защита 🛡️ блокирует новые дебаффы босса и заморозку.</p>
+  <p class="muted" style="margin-top:10px">💡 Подсказка: HP в виджете совпадает с этим списком. Полоска ниже 25% — у босса «рейдж», твой урон по нему падает на 20%. Способности и ивенты запускаются автоматически, подробности — в разделе «Ивенты боссов» ниже. *Базовый КД удара — 90 сек, его снижают ранг, баф, ДПС (до 5 сек), шмот и бижа. Проклятье Вдовы поднимает КД до 3–5 мин. Защита 🛡️ блокирует новые дебаффы босса и заморозку.</p>
 </section>
 
 <!-- ===== HOW ===== -->
@@ -242,14 +251,14 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
   <div class="sec-head"><div><h2>⚔️ Как играть <span>за 20 секунд</span></h2></div></div>
   <div class="how">
     <div class="step"><div class="n">1️⃣</div><b>Зайди на стрим</b><p>twitch.tv/p0krovsky — вечерний эфир по CS2</p></div>
-    <div class="step"><div class="n">2️⃣</div><b>Напиши <code>!удар</code></b><p>Урон 60–120 (топор 100–160, меч 100–190, оба вместе 140–230), шанс крита ×3 — 5% (+2% с мечом). Кулдаун 90 сек (можно снижать). Алиасы: !атака, !мог</p></div>
+    <div class="step"><div class="n">2️⃣</div><b>Напиши <code>!удар</code></b><p>Базовый урон 60–120 (меч 100–190, топор 100–160, вместе 140–230; оружие из лавки — до 220–350). Шанс крита ×3 — 5% и растёт от ранга, меча, бижи и оружия. Кулдаун 90 сек (можно снижать). Алиасы: !атака, !мог</p></div>
     <div class="step"><div class="n">3️⃣</div><b>Фарми и побеждай</b><p>+10 XP за сообщение, +75 XP и +7 🩸 за удар, +200 XP за добивание, +150 XP за топ-1 урона</p></div>
   </div>
 </section>
 
 <!-- ===== COMMANDS ===== -->
 <section>
-  <div class="sec-head"><div><h2>💬 Все <span>команды</span> • v27</h2><p class="lead">Пиши с «!» в начале. Плюс 3 авто-мини-игры в чате: 💣 бомба каждые 9 мин (300 🩸 + 200 XP), ❓ викторина каждые 15 мин (500 🩸 + 500 XP), 🔤 Собери слово каждые 20 мин (50 🩸 + 500 XP).</p></div></div>
+  <div class="sec-head"><div><h2>💬 Все <span>команды</span> • v29</h2><p class="lead">Пиши с «!» в начале. Плюс 3 авто-мини-игры в чате: 💣 бомба каждые 9 мин (300 🩸 + 200 XP), ❓ викторина каждые 15 мин (500 🩸 + 500 XP), 🔤 Собери слово каждые 20 мин (50 🩸 + 500 XP). Во время ивентов босса бот просит писать в чат отдельные слова — они без «!».</p></div></div>
   <div class="cmds">
     <div class="cmd"><code>!удар</code><span>бить босса (или !атака, !мог)</span></div>
     <div class="cmd"><code>!ранг</code><span>твой уровень, титул и бонус</span></div>
@@ -267,7 +276,7 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
     <div class="cmd shopc"><code>!магазин</code><span>список покупок за 🩸</span></div>
     <div class="cmd shopc"><code>!баф</code><span>100 🩸 → +20% урон/награды, −20% кд</span></div>
     <div class="cmd shopc"><code>!ульта</code><span>500 🩸 → ×2 урон и награды</span></div>
-    <div class="cmd shopc"><code>!артефакт</code><span>200 🩸 → −5% HP босса + XP</span></div>
+    <div class="cmd shopc"><code>!артефакт</code><span>2000 🩸 → −4% HP босса + XP (3 раза на босса)</span></div>
     <div class="cmd shopc"><code>!стак</code><span>50 🩸 → +2% за стак, до 5</span></div>
     <div class="cmd shopc"><code>!крит</code><span>2000 🩸 → следующие 25 ударов крит</span></div>
     <div class="cmd shopc"><code>!дпс</code><span>3000 🩸 → кд !удар 5 сек на 5 мин</span></div>
@@ -276,22 +285,29 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
     <div class="cmd shopc"><code>!меч</code><span>2000 XP + 999 🩸 → урон 100–190, +2% крит</span></div>
     <div class="cmd shopc"><code>!топор</code><span>999 XP + 333 🩸 → урон 100–160, пробитие, кровотечение</span></div>
     <div class="cmd shopc"><code>!хил</code><span>бесплатно, +3% HP боссу (кд 5 мин)</span></div>
+    <div class="cmd shopc"><code>!мегахил</code><span>15 000 XP + 15 000 🩸 → +10% HP боссу (кд 15 мин)</span></div>
+    <div class="cmd shopc"><code>!оружие</code><span>витрина оружия на сезон</span></div>
+    <div class="cmd shopc"><code>!шмот</code><span>витрина брони и одежды</span></div>
+    <div class="cmd shopc"><code>!бижа</code><span>витрина украшений (или !бижутерия)</span></div>
+    <div class="cmd shopc"><code>!инфо лук</code><span>описание любой вещи: !инфо шлем, !инфо оберег</span></div>
+    <div class="cmd shopc"><code>!лук</code><span>купить вещь по названию: !щит, !кольцо, !коса…</span></div>
 
     <div class="cmd casino"><code>!дуэль</code><span>1×1, победитель +300 XP +20 🩸</span></div>
-    <div class="cmd casino"><code>!кости</code><span>дуэль на кубиках, ставка 200 XP + 50 🩸</span></div>
-    <div class="cmd casino"><code>!шулер</code><span>ставка 200 XP + 50 🩸, шанс 33% ×3, кд 2 мин, 7/день</span></div>
+    <div class="cmd casino"><code>!дуэль</code><span>вход 350 XP + 75 🩸, победитель +300 XP +20 🩸</span></div>
+    <div class="cmd casino"><code>!шулер</code><span>ставка 200 XP + 50 🩸, шанс 33% ×3, кд 2 мин, 15/день</span></div>
+    <div class="cmd casino"><code>!вызов @ник</code><span>60 сек: у кого больше урона, тот забирает XP</span></div>
   </div>
-  <p class="muted" style="margin-top:10px">⚠️ Убраны !сезон и !закрыть. !дуэль статус объединён в !дуэль. !участники теперь для всех. Алиас !мог добавлен к удару. В v27 добавлено 🔤 Собери слово.</p>
+  <p class="muted" style="margin-top:10px">⚠️ В v29: новые витрины !оружие, !шмот, !бижа и !инфо, команды !мегахил и !вызов, покупка вещей по названию. !артефакт теперь стоит 2000 🩸, !дуэль — со входом 350 XP + 75 🩸, лимит шулера — 15 игр в день. !лавка закрыта — смотри витрины.<br>Слова для ивентов (без «!»): <code>ОТКРЫТЬ</code> — сундук Пандоры, <code>СТАВКА N</code> — аукцион, <code>ДИСЦИПЛИНА</code> — приказ Полковника, четыре цифры — код Хранителя, эмодзи — чертёж Инженера.</p>
 </section>
 
 <!-- ===== SHOP ===== -->
 <section>
-  <div class="sec-head"><div><h2>🛒 Магазин <span>за Ихор 🩸</span></h2><p class="lead">Ихор капает за удары (+7), добивания (+50), победы в дуэлях (+20) и кости. Покупка бафов (баф/ульта/артефакт/крит/дпс/защита) имеет общий кулдаун <b style="color:#fff">30 секунд</b>.</p></div></div>
+  <div class="sec-head"><div><h2>🛒 Магазин <span>за Ихор 🩸</span></h2><p class="lead">Ихор капает за удары (+7), добивания (+50), победы в дуэлях (+20) и кости. Покупка бафов (баф/ульта/артефакт/крит/дпс/защита) имеет общий кулдаун <b style="color:#fff">30 секунд</b>. Вещи на сезон — в разделе «Лавка» ниже.</p></div></div>
   <div class="shop">
     <div class="item"><div class="ic">💠</div><h3>Стак</h3><div class="price">50 🩸</div><p>+2% урон, −2% кд, +2% награды за стак. До 5 стаков, 30 мин.</p><div class="cd">Команда: !стак</div></div>
     <div class="item"><div class="ic">⚡</div><h3>Баф</h3><div class="price">100 🩸</div><p>+20% урон, −20% кд, +20% награды. 7.5 мин.</p><div class="cd">Команда: !баф</div></div>
     <div class="item"><div class="ic">🧊</div><h3>Заморозка</h3><div class="price">150 🩸</div><p>Цель 3 мин не может бить и писать команды. Главный админ и защита иммунны.</p><div class="cd">Команда: !заморозка @ник</div></div>
-    <div class="item"><div class="ic">🏺</div><h3>Артефакт</h3><div class="price">200 🩸</div><p>Мгновенно −5% HP босса, +300 XP и +5 🩸 за удар на 7.5 мин.</p><div class="cd">Команда: !артефакт</div></div>
+    <div class="item"><div class="ic">🏺</div><h3>Артефакт</h3><div class="price">2000 🩸</div><p>Мгновенно −4% HP босса, +300 XP и +5 🩸 за удар на 7.5 мин. До 3 раз на одного босса, кд 10 мин.</p><div class="cd">Команда: !артефакт</div></div>
     <div class="item"><div class="ic">🌟</div><h3>Ульта</h3><div class="price">500 🩸</div><p>×2 урон и ×2 награды на 7.5 мин. Для добивания финала.</p><div class="cd">Команда: !ульта</div></div>
     <div class="item new"><div class="ic">🛡️</div><h3>Защита — NEW</h3><div class="price">500 XP + 500 🩸</div><p>Иммунитет 30 мин: заморозка и умения босса не действуют! Не спасает от уже висящих дебаффов.</p><div class="cd">Команда: !защита</div></div>
     <div class="item new"><div class="ic">⚔️</div><h3>Меч</h3><div class="price">2000 XP + 999 🩸</div><p>На весь сезон: урон 100–190 вместо 60–120, +30 XP с каждого удара, +2% шанс крита. Покупается 1 раз за сезон.</p><div class="cd">Команда: !меч</div></div>
@@ -299,16 +315,83 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
     <div class="item new"><div class="ic">🎯</div><h3>Крит-заряд</h3><div class="price">2000 🩸</div><p>Следующие <b>25 ударов</b> гарантированно крит ×3. Заряды копятся, снимаются боссами 7 и 10.</p><div class="cd">Команда: !крит</div></div>
     <div class="item new"><div class="ic">⚡</div><h3>ДПС</h3><div class="price">3000 🩸</div><p>Кулдаун <b>!удар</b> снижается до <b>5 секунд</b> на 5 минут. Идеально для финала. Не складывается с проклятьем выше 5 сек.</p><div class="cd">Команда: !дпс</div></div>
     <div class="item"><div class="ic">❤️</div><h3>Хил босса</h3><div class="price">бесплатно</div><p>+3% HP боссу. Классический троллинг чата, кд 5 мин.</p><div class="cd">Команда: !хил</div></div>
+    <div class="item new"><div class="ic">💜</div><h3>Мегахил — NEW</h3><div class="price">15 000 XP + 15 000 🩸</div><p>Мгновенно возвращает боссу <b>10% HP</b>. Кулдаун 15 минут, общий для всех зрителей. Для тех, кто хочет затянуть бой.</p><div class="cd">Команда: !мегахил</div></div>
   </div>
 </section>
 
+<!-- ===== LAVKA ===== -->
+<section id="gear">
+  <div class="sec-head"><div><h2>🎒 Лавка: <span>оружие, шмот, бижа</span> • NEW</h2><p class="lead">Вещи на весь сезон: купил один раз — работают до конца сезона. Цена в XP + 🩸. Смотри витрины командами <code>!оружие</code>, <code>!шмот</code>, <code>!бижа</code>, описание — <code>!инфо название</code>, купить — <code>!название</code> (например <code>!лук</code>, <code>!шлем</code>, <code>!кольцо</code>).</p></div></div>
+
+  <h3 class="sub-h">🔫 Оружие</h3>
+  <p class="sub-p">Одно оружие за раз: новое заменяет старое. Обычное оружие стакается с топором (урон оружия + урон топора) и заменяет базовый урон меча. Премиум-оружие заменяет всё и не нуждается в топоре.</p>
+  <div class="shop">
+    <div class="item"><div class="ic">🗡️</div><h3>Кинжал</h3><div class="price">1200 XP + 600 🩸</div><p>Урон 60–110. Второй удар с +70% урона. Быстрый и дешёвый.</p><div class="cd">Команда: !кинжал</div></div>
+    <div class="item"><div class="ic">🏹</div><h3>Лук</h3><div class="price">1500 XP + 800 🩸</div><p>Урон 80–150. +10% шанс крита. Надёжная классика.</p><div class="cd">Команда: !лук</div></div>
+    <div class="item"><div class="ic">🔨</div><h3>Молот</h3><div class="price">1800 XP + 900 🩸</div><p>Урон 120–200. 15% шанс оглушить босса на 20 сек.</p><div class="cd">Команда: !молот</div></div>
+    <div class="item"><div class="ic">🪄</div><h3>Посох</h3><div class="price">2000 XP + 1000 🩸</div><p>Урон 90–160. 20% шанс проклясть босса на 90 сек: способности блокируются, −0,2% HP. +20% урона по щиту.</p><div class="cd">Команда: !посох</div></div>
+    <div class="item"><div class="ic">🪓</div><h3>Секира</h3><div class="price">2500 XP + 1200 🩸</div><p>Урон 130–220. 15% шанс кровотечения: −1% HP каждые 15 сек ×3.</p><div class="cd">Команда: !секира</div></div>
+    <div class="item"><div class="ic">🔱</div><h3>Трезубец</h3><div class="price">2800 XP + 1300 🩸</div><p>Урон 110–180. Всегда +7% урона, а с бафами — до +22%.</p><div class="cd">Команда: !трезубец</div></div>
+    <div class="item"><div class="ic">🗡️</div><h3>Клинки</h3><div class="price">3000 XP + 1500 🩸</div><p>Урон 90–200. Два дополнительных удара по +50% — три хита за раз.</p><div class="cd">Команда: !клинки</div></div>
+    <div class="item"><div class="ic">⚡</div><h3>Молния</h3><div class="price">3500 XP + 1800 🩸</div><p>Урон 190–280. 10% шанс двойного урона. Сильнейшее обычное оружие.</p><div class="cd">Команда: !молния</div></div>
+    <div class="item prem"><div class="tag">ПРЕМИУМ</div><div class="ic">💀</div><h3>Коса</h3><div class="price">5000 XP + 5000 🩸</div><p>Урон 160–260. +10% крит, 10% резист к умениям босса, +25% урона, если у босса меньше 30% HP, 10% нанесённого урона возвращается в XP. Каждые 4 мин — взмах ×2,5 (+200 XP, +100 🩸).</p><div class="cd">Команда: !коса</div></div>
+    <div class="item prem"><div class="tag">ПРЕМИУМ</div><div class="ic">⚔️</div><h3>Экскалибур</h3><div class="price">7000 XP + 7000 🩸</div><p>Урон 220–350. +15% крит, 15% резист к умениям босса, +20% урона при активных бафах и +30% по щиту. Каждые 4 мин — взмах ×3,5 (+200 XP, +100 🩸).</p><div class="cd">Команда: !экскалибур</div></div>
+  </div>
+
+  <h3 class="sub-h">🥋 Шмот</h3>
+  <p class="sub-p">Броня и одежда: защита от умений босса и бонусы к бою. Каждая вещь покупается один раз за сезон. Эффекты разных вещей складываются.</p>
+  <div class="shop">
+    <div class="item"><div class="ic">🛡️</div><h3>Щит</h3><div class="price">500 XP + 200 🩸</div><p>35% шанс отразить умение босса.</p><div class="cd">Команда: !щит</div></div>
+    <div class="item"><div class="ic">🥾</div><h3>Сапоги</h3><div class="price">700 XP + 250 🩸</div><p>−5 сек к перезарядке удара.</p><div class="cd">Команда: !сапоги</div></div>
+    <div class="item"><div class="ic">🥋</div><h3>Кольчуга</h3><div class="price">800 XP + 300 🩸</div><p>−20% к перезарядке удара.</p><div class="cd">Команда: !кольчуга</div></div>
+    <div class="item"><div class="ic">🧤</div><h3>Перчатки</h3><div class="price">900 XP + 350 🩸</div><p>+20% к урону.</p><div class="cd">Команда: !перчатки</div></div>
+    <div class="item"><div class="ic">🧥</div><h3>Плащ</h3><div class="price">1000 XP + 400 🩸</div><p>33% шанс полностью отразить умение босса.</p><div class="cd">Команда: !плащ</div></div>
+    <div class="item"><div class="ic">🪖</div><h3>Шлем</h3><div class="price">1200 XP + 500 🩸</div><p>33% шанс полностью отразить умение босса.</p><div class="cd">Команда: !шлем</div></div>
+    <div class="item"><div class="ic">🦺</div><h3>Жилет</h3><div class="price">1500 XP + 600 🩸</div><p>+10% к получаемому XP.</p><div class="cd">Команда: !жилет</div></div>
+    <div class="item"><div class="ic">⚡</div><h3>Перчатка молнии</h3><div class="price">2200 XP + 900 🩸</div><p>Каждый 5-й удар наносит двойной урон.</p><div class="cd">Команда: !перчатка</div></div>
+    <div class="item prem"><div class="ic">👑</div><h3>Корона</h3><div class="price">3000 XP + 1500 🩸</div><p>+15% урона, +10% XP, −10% к перезарядке. Каждые 7 ударов — +1 заряд крита.</p><div class="cd">Команда: !корона</div></div>
+  </div>
+
+  <h3 class="sub-h">💎 Бижа</h3>
+  <p class="sub-p">Украшения: усиливают урон, крит, награды и перезарядку. Одна покупка на сезон.</p>
+  <div class="shop">
+    <div class="item"><div class="ic">💍</div><h3>Кольцо</h3><div class="price">1000 XP + 400 🩸</div><p>+10% к урону.</p><div class="cd">Команда: !кольцо</div></div>
+    <div class="item"><div class="ic">📿</div><h3>Амулет</h3><div class="price">1200 XP + 500 🩸</div><p>+5% шанс крита (×3 урон).</p><div class="cd">Команда: !амулет</div></div>
+    <div class="item"><div class="ic">💎</div><h3>Кристалл</h3><div class="price">1500 XP + 600 🩸</div><p>−15% к перезарядке удара.</p><div class="cd">Команда: !кристалл</div></div>
+    <div class="item"><div class="ic">🛡️</div><h3>Оберег</h3><div class="price">1600 XP + 600 🩸</div><p>33% шанс полностью отразить умение босса.</p><div class="cd">Команда: !оберег</div></div>
+    <div class="item"><div class="ic">🧿</div><h3>Глаз провидца</h3><div class="price">1800 XP + 700 🩸</div><p>+20% к получаемому XP.</p><div class="cd">Команда: !глаз</div></div>
+    <div class="item"><div class="ic">🩸</div><h3>Камень крови</h3><div class="price">2000 XP + 800 🩸</div><p>+20% к получаемому Ихору.</p><div class="cd">Команда: !камень</div></div>
+    <div class="item prem"><div class="ic">👁️</div><h3>Око бури</h3><div class="price">2500 XP + 1000 🩸</div><p>+8% урона, +8% XP, −8% к перезарядке.</p><div class="cd">Команда: !око</div></div>
+  </div>
+</section>
+
+<!-- ===== EVENTS ===== -->
+<section id="events">
+  <div class="sec-head"><div><h2>🎭 Ивенты <span>боссов</span> • NEW</h2><p class="lead">Во время боя бот запускает командные события. Одни включаются на пороге HP (70/40/10%), другие — после определённого урона или случайно. За выполнение — награды, за провал — босс хилится или всем прилетает штраф. Следи за таймерами на виджете и пиши нужное слово в чат.</p></div></div>
+  <div class="shop ev">
+    <div class="item"><div class="tag">Инженер • 70/40/10% HP</div><div class="ic">🩸</div><h3>Кровавый контракт</h3><p>Чат должен нанести <b>30 ударов за 5 мин</b>. Успех: босс лечится на 30% HP, но участники получают <b>×2 XP и ×2 🩸</b> до конца боя. Провал: босс +15% HP без награды.</p><div class="cd">Просто бей: !удар</div></div>
+    <div class="item"><div class="tag">Инженер • каждые 25 000 урона</div><div class="ic">📐</div><h3>Чертёж</h3><p>Повтори в чате последовательность из трёх эмодзи за 30 сек. Награда: <b>+200 XP и +50 🩸</b>. Провал: босс +3% HP и щит на 30 сек.</p><div class="cd">Напиши эмодзи в чат</div></div>
+    <div class="item"><div class="tag">Полковник • 70/40/10% HP</div><div class="ic">🔗</div><h3>Цепь</h3><p>Бейте по очереди — следующий удар должен быть от <b>другого игрока</b> не позже чем через 15 сек. Каждое звено <b>+5% урона</b>, каждые 5 звеньев — всем участникам +100 XP. Цепь порвалась — босс +5% HP.</p><div class="cd">Команда: !удар</div></div>
+    <div class="item"><div class="tag">Полковник • 4% после удара</div><div class="ic">📢</div><h3>Приказ</h3><p>Все пишут слово <b>ДИСЦИПЛИНА</b> за 15 сек. Написал: +50 XP. Промолчал: −100 XP. Если выполнили все — босс в <b>стане 10 сек</b>.</p><div class="cd">Напиши: ДИСЦИПЛИНА</div></div>
+    <div class="item"><div class="tag">Вдова • 4% после удара</div><div class="ic">❄️</div><h3>Заморозка времени</h3><p>15 секунд: КД удара равен 0, способности босса заморожены, за каждый удар <b>+50 XP</b>. Бей без остановки.</p><div class="cd">Команда: !удар</div></div>
+    <div class="item"><div class="tag">Рынок • каждые 30 000 урона</div><div class="ic">💼</div><h3>Аукцион</h3><p>Разыгрывается случайный лот: баф, ульта, стак, крит, дпс, защита или артефакт. Пиши <b>СТАВКА N</b> (N XP) за 60 сек. Победитель платит N XP и забирает лот, а босс лечится на N/10 HP.</p><div class="cd">Напиши: СТАВКА 500</div></div>
+    <div class="item"><div class="tag">Хранитель • каждые 30 000 урона</div><div class="ic">🔢</div><h3>Код Хранителя</h3><p>Угадай 4 цифры за 60 сек. После каждой попытки бот подсказывает «больше» или «меньше» по каждой цифре. Награда: <b>+50 🩸</b>. Попытка раз в 5 сек.</p><div class="cd">Напиши: 1234</div></div>
+    <div class="item"><div class="tag">Мясник • каждые 50 000 урона</div><div class="ic">🔪</div><h3>Мясной крюк</h3><p>Один боец притянут: его урон ×0,5, и он лечит босса. Чату нужно нанести <b>2000 урона</b> и разорвать крюк — тогда босс в стане 10 сек и получает +20% урона на 20 сек. Не успели — боец прикован до конца боя.</p><div class="cd">Команда: !удар</div></div>
+    <div class="item"><div class="tag">Последний Аргумент • 5% после удара</div><div class="ic">☢️</div><h3>Критическая масса</h3><p>Игрок заражён на 30 сек: его урон ×1,5, но каждый удар даёт стак. На 5 стаках — взрыв (−200 XP ему, босс +5% HP, всем −50 XP). Чат может остудить массу, нанеся <b>5000 урона</b>: +200 XP, +100 🩸 и стан босса на 10 сек.</p><div class="cd">Команда: !удар</div></div>
+    <div class="item new"><div class="tag">Любой босс • раз в ~25 мин</div><div class="ic">🎁</div><h3>Сундук Пандоры</h3><p>Первый, кто напишет <b>ОТКРЫТЬ</b> за 30 сек, получает случайный исход: 40% добро (XP, Ихор, бафы, джекпот +900 XP +450 🩸 + ульта), 60% зло (штрафы, проклятья, заморозка, ярость босса). Если никто не открыл — сундук взрывается: всем бойцам −70 XP и −20 🩸.</p><div class="cd">Напиши: ОТКРЫТЬ</div></div>
+  </div>
+  <p class="muted" style="margin-top:10px">💡 Защита 🛡️ и вещи из лавки (щит, плащ, шлем, оберег) спасают от умений босса — но не отменяют командные ивенты. Сундук Пандоры выпадает на любом боссе.</p>
+</section>
+
+
 <!-- ===== DUELS / DICE / GAMBLER ===== -->
 <section>
-  <div class="sec-head"><div><h2>🎲 Дуэли, <span>кости и шулер</span></h2><p class="lead">Три способа рискнуть XP и 🩸. В дуэлях участвуют только те, кто бил босса. Щит ранга (Лем и выше) режет потери при проигрыше.</p></div></div>
+  <div class="sec-head"><div><h2>🎲 Дуэли, <span>кости, шулер и вызов</span></h2><p class="lead">Четыре способа рискнуть XP и 🩸. В дуэлях участвуют только те, кто бил босса. Щит ранга (Лем и выше) режет потери при проигрыше.</p></div></div>
   <div class="shop">
-    <div class="item"><div class="ic">⚔️</div><h3>Дуэль !дуэль</h3><div class="price">бесплатно • кд 30 сек</div><p>Первый пишет !дуэль — вызывает, второй — принимает. Вызов горит 2 мин. Победитель +300 XP +20 🩸, проигравший −300 XP −10 🩸 (со щитом меньше).</p><div class="cd">Только для бойцов босса</div></div>
+    <div class="item"><div class="ic">⚔️</div><h3>Дуэль !дуэль</h3><div class="price">вход 350 XP + 75 🩸 • кд 30 сек</div><p>Первый пишет !дуэль — вызывает, второй — принимает. Вызов горит 2 мин. Победитель +300 XP +20 🩸, проигравший теряет ещё −300 XP −10 🩸 (со щитом ранга меньше).</p><div class="cd">Только для бойцов босса</div></div>
     <div class="item new"><div class="ic">🎲</div><h3>Кости !кости — NEW</h3><div class="price">ставка 200 XP + 50 🩸</div><p>Дуэль на кубиках 2d6. Поиск соперника 2 мин, кд 40 сек. Победитель +400 XP +100 🩸. Проигравший теряет ставку (щит режет). Ничья перебрасывается.</p><div class="cd">Команда: !кости</div></div>
-    <div class="item"><div class="ic">🎰</div><h3>Шулер !шулер</h3><div class="price">ставка 200 XP + 50 🩸</div><p>Шанс 33% забрать <b>×3 ставки</b>. Кд 2 мин, лимит 7 игр в день. Ставка масштабируется от бафов наград. Прогресс идёт в достижения.</p><div class="cd">Команда: !шулер</div></div>
+    <div class="item"><div class="ic">🎰</div><h3>Шулер !шулер</h3><div class="price">ставка 200 XP + 50 🩸</div><p>Шанс 33% забрать <b>×3 ставки</b>. Кд 2 мин, лимит 15 игр в день. Ставка масштабируется от бафов наград. Прогресс идёт в достижения.</p><div class="cd">Команда: !шулер</div></div>
+    <div class="item new"><div class="ic">🎯</div><h3>Вызов !вызов — NEW</h3><div class="price">бесплатно • кд 3 мин</div><p>Бросаешь вызов зрителю: <b>!вызов @ник</b>. 60 секунд оба бьют босса — у кого урона больше, тот забирает 10% XP проигравшего (максимум 300). Ничья — никто ничего не теряет.</p><div class="cd">Команда: !вызов @ник</div></div>
   </div>
 </section>
 
@@ -361,14 +444,17 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
 <section>
   <div class="sec-head"><div><h2>❓ Частые <span>вопросы</span> • v27</h2></div></div>
   <div class="faq">
-    <details><summary>Почему удар не сработал?</summary><p>Возможные причины: кулдаун (90 сек по умолчанию; с <code>!дпс</code> — 5 сек), заморозка от другого зрителя, ловушка Инженера, ослепление от Последнего Аргумента, неуязвимость Хранителя, проклятье Вдовы (КД 3–5 мин), Ярость Крысиного Короля или босс уже добит. Проверь <code>!мойбаф</code> — там видны все твои дебаффы и таймеры. Сезон мог закончиться после добивания 10-го босса.</p></details>
+    <details><summary>Почему удар не сработал?</summary><p>Возможные причины: кулдаун (90 сек по умолчанию; с <code>!дпс</code> — 5 сек), заморозка от другого зрителя, ловушка Инженера, ослепление от Последнего Аргумента, неуязвимость Хранителя, проклятье Вдовы (КД 3–5 мин), Ярость Крысиного Короля, уворот Джо или Призрака, цепь Полковника (ждёт другого игрока) или босс уже добит. Проверь <code>!мойбаф</code> — там видны все твои дебаффы и таймеры. Сезон мог закончиться после добивания 10-го босса.</p></details>
+    <details open><summary>Что нового в v29 (новый сезон)?</summary><p><b>HP боссов ×25</b> (финал — 8 538 750). Новая <b>лавка</b>: 10 видов оружия (с премиумом Коса и Экскалибур), 9 вещей шмота и 7 украшений, команды <code>!оружие</code>, <code>!шмот</code>, <code>!бижа</code>, <code>!инфо</code>. <b>10 ивентов боссов</b>: кровавый контракт, цепь, приказ, заморозка времени, чертёж, аукцион, код Хранителя, мясной крюк, критическая масса и сундук Пандоры. Новые команды: <code>!мегахил</code> и <code>!вызов @ник</code>. Изменения цен и лимитов: артефакт 2000 🩸 (−4% HP, 3 раза на босса), дуэль со входом 350 XP + 75 🩸, шулер 15 игр в день. Шансы умений: Вдова — заморозка и проклятье по 3%, Последний Аргумент снимает бафы с шансом 2%.</p></details>
     <details><summary>Что нового в v27?</summary><p>Добавлена мини-игра <b>🔤 «Собери слово»</b> каждые 20 мин (окно 3 мин): бот показывает перемешанные буквы, надо написать слово целиком в чат. Приз <b>50 🩸 + 500 XP</b>, попытка раз в 5 сек. Слова не повторяются по кругу (2000 слов), есть своя ачивка. Плюс фиксы: <code>!топор</code> больше не открывает <code>!топ</code>, <code>!мойбаф</code> показывает все таймеры.</p></details>
     <details><summary>Что нового в v26.3?</summary><p>Добавлен <code>!топор</code> (999 XP + 333 🩸, раз за сезон): урон 100–160, а вместе с мечом 140–230. Пробивает уворот, резисты и ярость (кроме полной неуязвимости Хранителя) + 2% шанс кровотечения (−0,5% HP каждые 20 сек, 3 раза). Меч теперь даёт +2% шанс крита (стоит 2000 XP + 999 🩸). Исправлено: <code>!топор</code> больше не открывает <code>!топ</code>.</p></details>
     <details><summary>Что нового в v26.2?</summary><p>HP всех боссов ×3 (финал 341 550). Джо получил уворот 30% (хил порезан до 3%). Вдова вешает проклятье на КД. Призрак ворует жизнь 2 мин каждые 9 мин. Крысиный Король впадает в ярость каждые 30 ударов. Добавлены: <code>!защита</code> (иммунитет 30 мин), <code>!меч</code> (урон 100–190 весь сезон), <code>!кости</code> (дуэль на кубиках). Алиас <code>!мог</code> для удара.</p></details>
     <details><summary>Почему босс хилится?</summary><p>Тихий Джо хилится на 3% после удара (5%), Хранитель Бункера восстанавливает нанесённый урон (2%) и получает неуязвимость каждый 15-й удар, Мясник регенерирует 1% каждые 5 минут, Призрак во время лайфстила возвращает весь урон себе, а Последний Аргумент лечится на 5000 HP каждый 30-й удар.</p></details>
     <details><summary>Что такое Ихор 🩸?</summary><p>Внутренняя валюта стрима. Капает за удары (+7), добивания (+50), победы в дуэлях (+20) и кости. Плюс артефакт даёт +5 🩸 за удар. Тратится в магазине: <code>!магазин</code>.</p></details>
-    <details><summary>Как работают Защита, Меч и Топор?</summary><p><code>!защита</code> — 500 XP + 500 🩸, 30 мин иммунитета к заморозке и новым умениям босса. <code>!меч</code> — 2000 XP + 999 🩸, 1 раз за сезон: базовый урон навсегда 100–190 вместо 60–120, +30 XP с каждого удара и +2% шанс крита. <code>!топор</code> — 999 XP + 333 🩸, 1 раз за сезон: урон 100–160 (с мечом 140–230), пробитие уворота/резистов/ярости и 2% кровотечение.</p></details>
-    <details><summary>Как работают Кости и Шулер?</summary><p><code>!кости</code> — ставка 200 XP + 50 🩸, бросок 2d6 против соперника, победитель +400 XP +100 🩸, кд 40 сек. <code>!шулер</code> — ставка 200 XP + 50 🩸, шанс 33% выиграть ×3, кд 2 мин, лимит 7 игр в день. Оба идут в достижения и статистику.</p></details>
+    <details><summary>Как работают Защита, Меч и Топор?</summary><p><code>!защита</code> — 500 XP + 500 🩸, 30 мин иммунитета к заморозке и новым умениям босса. <code>!меч</code> — 2000 XP + 999 🩸, 1 раз за сезон: базовый урон 100–190 вместо 60–120, +30 XP с каждого удара и +2% шанс крита. <code>!топор</code> — 999 XP + 333 🩸, 1 раз за сезон: урон 100–160 (с мечом 140–230), пробитие уворота/резистов/ярости и 2% кровотечение. Если купить оружие из лавки, оно заменяет урон меча, а урон топора добавляется сверху.</p></details>
+    <details><summary>Какое оружие, шмот и бижу брать?</summary><p>Для старта — <code>!кинжал</code> или <code>!лук</code>, <code>!перчатки</code> и <code>!кольцо</code> (+20% и +10% урона). Против умений босса — <code>!щит</code>, <code>!плащ</code>, <code>!шлем</code>, <code>!оберег</code>. Для фарма XP и Ихора — <code>!жилет</code>, <code>!глаз</code>, <code>!камень</code>. Мечта сезона — <code>!коса</code> или <code>!экскалибур</code>. Описание любой вещи: <code>!инфо название</code>.</p></details>
+    <details><summary>Что такое сундук Пандоры?</summary><p>Раз в ~25 минут бот объявляет сундук. Кто первым напишет <code>ОТКРЫТЬ</code> за 30 секунд — получает случайный исход: 40% награда (XP, Ихор, баф, джекпот), 60% штраф (потеря XP или Ихора, проклятье, заморозка, ярость босса). Если никто не открыл — всем недавним бойцам −70 XP и −20 🩸. Так что лучше рискнуть.</p></details>
+    <details><summary>Как работают Кости и Шулер?</summary><p><code>!кости</code> — ставка 200 XP + 50 🩸, бросок 2d6 против соперника, победитель +400 XP +100 🩸, кд 40 сек. <code>!шулер</code> — ставка 200 XP + 50 🩸, шанс 33% выиграть ×3, кд 2 мин, лимит 15 игр в день. Оба идут в достижения и статистику.</p></details>
     <details><summary>Как быстро качаться?</summary><p>Пиши в чат (+10 XP раз в 10 сек), бей босса (+75 XP за удар, +30 сверху с Мечом), добивай (+200 XP), выигрывай дуэли (+300 XP) и кости (+400 XP), лови мини-игры: 💣 бомба каждые 9 мин — 300 🩸 + 200 XP за букву, ❓ викторина каждые 15 мин — 500 🩸 + 500 XP, 🔤 Собери слово каждые 20 мин — 50 🩸 + 500 XP. Не забывай про ачивки — они сыплют XP и 🩸 пассивно.</p></details>
     <details><summary>Что такое бомба, викторина и Собери слово?</summary><p>💣 <b>Бомба</b> — каждые 9 мин бот пишет код из 6 букв, где одна буква скрыта звёздочкой (например, <code>AB*DEF</code>). Нужно угадать скрытую букву и написать её в чат. Приз <b>300 🩸 + 200 XP</b>, попытка раз в 7 сек, окно 4 мин. ❓ <b>Викторина</b> — каждые 15 мин вопрос (окно 5 мин), первый правильный ответ — <b>500 🩸 + 500 XP</b>. 🔤 <b>Собери слово</b> — каждые 20 мин набор букв (окно 3 мин), надо написать слово целиком — <b>50 🩸 + 500 XP</b>.</p></details>
     <details><summary>Можно ли заморозить стримера?</summary><p>Нет. Главный админ и стример иммунны к заморозке — это защита от троллинга. От заморозки и умений босса спасает и <code>!защита</code>. Но способности боссов (Вдова, Инженер, Последний Аргумент) действуют на всех без защиты.</p></details>
@@ -383,7 +469,6 @@ footer{padding:24px 0 36px;color:var(--sub2);font-size:12.5px;text-align:center;
   <a href="https://twitch.tv/p0krovsky" target="_blank">TWITCH.TV/P0KROVSKY 🔥</a>
 </div>
 
-<footer>Сделано для комьюнити p0krovsky • Чат-боссы v27 (Собери слово + фиксы) • Пиши !удар в чате 💥<br>Обновлено с виджета v27 • HP ×3, Защита / Меч / Топор / Кости, мини-игры: бомба 9 мин, викторина 15 мин, слово 20 мин</footer>
+<footer>Сделано для комьюнити p0krovsky • Чат-боссы v29 (новый сезон) • Пиши !удар в чате 💥<br>Обновлено с виджета v29 • HP ×25, лавка (оружие / шмот / бижа), 10 ивентов боссов, мегахил, вызов • мини-игры: бомба 9 мин, викторина 15 мин, слово 20 мин</footer>
 </div>
-<script>window.__CF$cv$params={r:'a69c7a3c2e38e492',t:'MTc5NzI0MzY0Mg==',u:'01a27411a3277054a6627a38c9f596ef',ut:'CiDhZqE1TVgsOH2NqdE4yT3lQCzGTOfdYFrz-luTsAAZvBn4GhajjaSR8Fm3ukm4xl_-Ad0wb5vTooywg24abQZ046ENW_UVnXJNrY7i1OcH05GS60ht2PEm1N1T9Z3PBtoFRMrGZf2TkUt4ts8qU4mLiVjwrHtt2NMDmzBAzeoKEc9pqR6h0DbSodRAq1tG8g',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a69c7a3c2e38e492',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
 </html>
